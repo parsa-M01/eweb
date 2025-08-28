@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>سایت املاکی</title>
+  <meta name="description" content="سایت املاکی" />
+  <!-- Font: Vazirmatn for Persian -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .diagonal { clip-path: polygon(0 9%, 100% 0, 100% 91%, 0% 100%); }
+    :root { --accent: #0ea5a4; --accent-2: #06b6d4; }
+    body { font-family: 'Vazirmatn', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial; }
+    /* small custom utilities for RTL subtle effects */
+    .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(6px); }
+    .f-creative { font-family: 'Vazirmatn'; letter-spacing: 0.4px; }
+    /* decorative diagonal */
+    .diagonal { clip-path: polygon(0 9%, 100% 0, 100% 91%, 0% 100%); }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-gray-100">
+  <!-- Topbar -->
+  <header class="fixed inset-x-0 top-0 z-50 backdrop-blur-md glass border-b border-gray-800">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-pink-500 flex items-center justify-center text-gray-900 font-bold">آ</div>
+        <div>
+          <div class="text-sm font-semibold">اسم املاکی</div>
+          <div class="text-xs text-gray-300">بهترین املاکی در تهران</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-gray-200">
+        <a href="#about" class="hover:text-white transition">درباره ما</a>
+        <a href="#services" class="hover:text-white transition">خدمات</a>
+        <a href="#team" class="hover:text-white transition">تیم</a>
+        <a href="#contact" class="hover:text-white transition">تماس</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="tel:+989123456789" class="inline-block bg-gradient-to-tr from-amber-400 to-pink-500 text-gray-900 px-4 py-2 rounded-lg font-semibold shadow-lg">تماس سریع</a>
+        <button id="menuBtn" class="md:hidden p-2 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-gray-800">
+      <div class="px-6 py-4 flex flex-col gap-3">
+        <a href="#about" class="py-2">درباره ما</a>
+        <a href="#services" class="py-2">خدمات</a>
+        <a href="#team" class="py-2">تیم</a>
+        <a href="#contact" class="py-2">تماس</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="pt-24">
+    <section class="relative overflow-hidden diagonal">
+      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1503174971373-b1f69850bded?q=80&w=1920&auto=format&fit=crop&s=placeholder')] bg-cover bg-center opacity-40"></div>
+      <div class="max-w-6xl mx-auto px-6 py-24 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-6">
+            <h1 class="text-4xl md:text-5xl font-extrabold f-creative leading-tight">اسم املاکی — محل زندگی و سرمایه‌گذاری</h1>
+            <p class="text-gray-300 max-w-xl">ما یک شرکت معرفی املاک هستیم؛ تمرکز ما روی مشاوره اختصاصی، مشاوره سرمایه‌گذاری و طراحی فرآیند خرید و فروش املاک بدون تبلیغات طولانی و لیستینگ‌های ناقص است. اینجا فقط معرفی، اعتماد‌سازی و ارتباطِ سریع است.</p>
+            <div class="flex gap-3 flex-wrap">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-pink-500 text-gray-900 px-5 py-3 rounded-lg font-semibold shadow-lg">درخواست مشاوره</a>
+              <a href="#about" class="inline-flex items-center gap-2 border border-gray-700 px-4 py-3 rounded-lg">درباره شرکت</a>
+            </div>
+            <div class="mt-4 flex items-center gap-4">
+              <div class="text-sm text-gray-300">دفتر مرکزی:</div>
+              <div class="text-sm font-medium">تهران — ادامه ادرس شما</div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-800 glass p-6">
+              <div class="text-sm text-gray-300">معرفی تصویری</div>
+              <div class="mt-4 rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1560185127-6e3a7c80b9b0?q=80&w=1200&auto=format&fit=crop&s=placeholder" alt="office" class="w-full h-56 object-cover" />
+              </div>
+              <div class="mt-4 text-gray-200">چشم‌انداز ما فراهم کردن تجربه‌ای امن، روان و حرفه‌ای برای دارندگان و خریدارانِ ملک است. خدمات مشاوره‌ای، حقوقی و طراحی قرارداد با پشتیبانی کامل.</div>
+              <div class="mt-4 flex gap-3">
+                <a href="#contact" class="px-4 py-2 rounded-md bg-gray-800 border border-gray-700">شروع همکاری</a>
+                <a href="#team" class="px-4 py-2 rounded-md border border-gray-700">آشنایی با تیم</a>
+              </div>
+            </div>
+            <!-- floating badge -->
+            <div class="absolute -left-6 -bottom-6 transform rotate-6 bg-gradient-to-tr from-amber-500 to-rose-400 text-gray-900 px-4 py-2 rounded-md shadow-lg font-bold">پیشنهاد ویژه: مشاوره رایگان اول</div>
+          </div>
+        </div>
+      </div>
+      <div class="h-20 bg-gradient-to-t from-gray-900 to-transparent"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-3 gap-8 items-center">
+        <div class="md:col-span-2 space-y-6">
+          <h2 class="text-3xl font-bold">چرا املاکی ما؟</h2>
+          <p class="text-gray-300">ما به جای نمایش انبوهی از آگهی‌ها، روی چهار ستون کلیدی کار می‌کنیم: شفافیت حقوقی، خدمات مشاوره سرمایه‌گذاری، طراحی قرارداد و پشتیبانی پس از معامله. هدف ما تجربه‌ای لذت‌بخش و امن برای مشتری است.</p>
+          <ul class="mt-4 grid sm:grid-cols-2 gap-4">
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-gray-800 border border-gray-700">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-400 flex items-center justify-center text-gray-900 font-bold">01</div>
+              <div>
+                <div class="font-semibold">مشاوره اختصاصی</div>
+                <div class="text-sm text-gray-300">تحلیل موقعیت، نرخ بازگشت و راهکار سرمایه‌گذاری.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-gray-800 border border-gray-700">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-pink-400 flex items-center justify-center text-gray-900 font-bold">02</div>
+              <div>
+                <div class="font-semibold">پشتیبانی حقوقی</div>
+                <div class="text-sm text-gray-300">بررسی اسناد، قراردادها و نکات حقوقی معامله.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-gray-800 border border-gray-700">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-gray-900 font-bold">03</div>
+              <div>
+                <div class="font-semibold">راهکارهای سرمایه‌گذاری</div>
+                <div class="text-sm text-gray-300">تحلیل محله، رشد تاریخی و سناریوهای آینده.</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-lg bg-gray-800 border border-gray-700">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-400 to-indigo-400 flex items-center justify-center text-gray-900 font-bold">04</div>
+              <div>
+                <div class="font-semibold">طراحی قرارداد</div>
+                <div class="text-sm text-gray-300">قراردادهای ساده، شفاف و مطابق با منافع مشتری.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="p-6 rounded-2xl bg-gradient-to-tr from-white/3 to-white/2 border border-gray-700 shadow-md">
+          <div class="text-sm text-gray-300">شماره تماس</div>
+          <div class="text-2xl font-bold mt-2" dir="ltr">+98 21 1234 5678</div>
+          <div class="text-sm text-gray-400 mt-4">ایمیل: info@amlakaaftab.ir</div>
+          <div class="mt-6">
+            <a href="#contact" class="w-full inline-block text-center px-4 py-3 rounded-md bg-amber-400 text-gray-900 font-semibold">تماس با ما</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Process -->
+    <section id="services" class="bg-gradient-to-b from-gray-900 to-gray-800 py-12">
+      <div class="max-w-6xl mx-auto px-6">
+        <h3 class="text-2xl font-bold text-center">خدمات ما</h3>
+        <p class="text-center text-gray-300 mt-2">از مشاوره سرمایه‌گذاری تا تنظیم قرارداد — خدمات ما برای مالکین و خریداران طراحی شده است.</p>
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-xl bg-gray-800 border border-gray-700">
+            <div class="text-xl font-semibold">مشاوره سرمایه‌گذاری</div>
+            <p class="text-sm text-gray-300 mt-2">تحلیل ریسک و بازده، شبیه‌سازی سناریوها و ارائه برنامه‌ای عملیاتی.</p>
+          </div>
+          <div class="p-6 rounded-xl bg-gray-800 border border-gray-700">
+            <div class="text-xl font-semibold">بررسی حقوقی</div>
+            <p class="text-sm text-gray-300 mt-2">بررسی اسناد رسمی، سوابق ملک و تضمین حقوقی در معامله.</p>
+          </div>
+          <div class="p-6 rounded-xl bg-gray-800 border border-gray-700">
+            <div class="text-xl font-semibold">طراحی قرارداد</div>
+            <p class="text-sm text-gray-300 mt-2">قراردادهای روشن و کوتاه که منفعت طرفین را متوازن می‌کند.</p>
+          </div>
+        </div>
+
+        <div class="mt-10 p-6 rounded-xl border border-dashed border-gray-700 bg-gradient-to-r from-white/2 to-transparent">
+          <h4 class="font-semibold text-lg">فرآیند همکاری — ۳ مرحله ساده</h4>
+          <ol class="mt-4 list-decimal list-inside text-gray-300 space-y-2">
+            <li>تماس و گفت‌وگوی اولیه — تعیین نیازها</li>
+            <li>تحلیل اختصاصی و ارائه راهکار</li>
+            <li>پشتیبانی تا نهایی شدن معامله</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team / Values -->
+    <section id="team" class="max-w-6xl mx-auto px-6 py-16">
+      <h3 class="text-2xl font-bold text-center">تیم ما</h3>
+      <p class="text-center text-gray-300 mt-2">تیمی از مشاوران سرمایه، حقوق‌دانان و مدیران پروژه</p>
+      <div class="mt-8 grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <!-- card template -->
+        <div class="p-4 rounded-xl bg-gray-800 border border-gray-700 text-center">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-3 bg-gradient-to-tr from-amber-400 to-pink-500">
+<!--            <img src="" alt="team" class="w-full h-full object-cover" />-->
+<!--            <div class="  from-amber-400 to-pink-500 flex items-center justify-center text-gray-900 font-bold"></div>-->
+          </div>
+          <div class="font-semibold">مریم حسینی</div>
+          <div class="text-sm text-gray-400">مشاور سرمایه‌گذاری</div>
+        </div>
+        <div class="p-4 rounded-xl bg-gray-800 border border-gray-700 text-center">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-3 bg-gradient-to-tr from-amber-400 to-pink-500">
+<!--            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="team" class="w-full h-full object-cover" />-->
+          </div>
+          <div class="font-semibold">علی رضایی</div>
+          <div class="text-sm text-gray-400">حقوق‌دان</div>
+        </div>
+        <div class="p-4 rounded-xl bg-gray-800 border border-gray-700 text-center">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-3 bg-gradient-to-tr from-amber-400 to-pink-500">
+<!--            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="team" class="w-full h-full object-cover" />-->
+          </div>
+          <div class="font-semibold">سارا محمدی</div>
+          <div class="text-sm text-gray-400">مدیر پروژه</div>
+        </div>
+        <div class="p-4 rounded-xl bg-gray-800 border border-gray-700 text-center">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-3 bg-gradient-to-tr from-amber-400 to-pink-500">
+<!--            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="team" class="w-full h-full object-cover" />-->
+          </div>
+          <div class="font-semibold">نوید امینی</div>
+          <div class="text-sm text-gray-400">مدیر ارتباط با مشتری</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-gradient-to-b from-gray-900 to-gray-800 py-12">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h4 class="text-2xl font-bold">نظر مشتریان</h4>
+        <div class="mt-6 grid md:grid-cols-3 gap-4">
+          <blockquote class="p-4 rounded-lg bg-gray-800 border border-gray-700">“پشتیبانی کامل و توضیحات شفاف. احساس امنیت بیشتری در معامله داشتم” <cite class="block mt-2 text-sm text-gray-400"> ناهید جوانمردی</cite></blockquote>
+          <blockquote class="p-4 rounded-lg bg-gray-800 border border-gray-700">“مشاوره سرمایه‌گذاری بسیار دقیق بود و رشد بهتری نسبت به انتظار داشتیم” <cite class="block mt-2 text-sm text-gray-400"> مرتضی رعیفی</cite></blockquote>
+          <blockquote class="p-4 rounded-lg bg-gray-800 border border-gray-700">“پرسنل حرفه‌ای و دسترس‌پذیر؛ فرآیند کوتاه و موثر بود” <cite class="block mt-2 text-sm text-gray-400">احمد مرادی</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Contact -->
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div>
+          <h4 class="text-2xl font-bold">تماس با ما</h4>
+          <p class="text-gray-300 mt-2">برای ارتباط مستقیم می‌توانید از اطلاعات زیر استفاده کنید. ما در ساعات کاری پاسخگو هستیم.</p>
+          <div class="mt-6 space-y-4 bg-gray-900 p-6 rounded-xl border border-gray-800">
+            <div><span class="font-semibold">📍 آدرس:</span> تهران، خیابان نمونه، پلاک ۱۲۳</div>
+            <div><span class="font-semibold" >📞 تلفن:</span >  <span dir="ltr">+98 21 1234 5678</span></div>
+            <div><span class="font-semibold">📧 ایمیل:</span> info@amlakaaftab.ir</div>
+            <div><span class="font-semibold">🕒 ساعات کاری:</span> شنبه تا پنجشنبه، ۹ صبح تا ۶ عصر</div>
+            <div class="flex gap-3 mt-4">
+              <a href="#" class="p-2 rounded-full bg-gray-800 hover:bg-amber-400 hover:text-gray-900 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a8.54 8.54 0 0 1-2.44.67 4.2 4.2 0 0 0 1.84-2.32 8.27 8.27 0 0 1-2.63 1 4.14 4.14 0 0 0-7 3.78A11.75 11.75 0 0 1 3.15 4.6a4.14 4.14 0 0 0 1.28 5.52 4.08 4.08 0 0 1-1.87-.52v.05a4.15 4.15 0 0 0 3.32 4.06 4.14 4.14 0 0 1-1.85.07 4.15 4.15 0 0 0 3.87 2.87A8.3 8.3 0 0 1 2 19.54a11.72 11.72 0 0 0 6.29 1.84c7.55 0 11.68-6.26 11.68-11.68 0-.18-.01-.36-.02-.54a8.34 8.34 0 0 0 2.05-2.12z"/></svg>
+              </a>
+              <a href="#" class="p-2 rounded-full bg-gray-800 hover:bg-amber-400 hover:text-gray-900 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 4.41 3.6 8.05 8.24 8.82v-6.24H8.4v-2.58h1.88V9.41c0-1.86 1.13-2.88 2.78-2.88.79 0 1.64.14 1.64.14v1.8h-.92c-.91 0-1.19.57-1.19 1.15v1.38h2.03l-.32 2.58h-1.71v6.24c4.64-.77 8.24-4.41 8.24-8.82 0-5.5-4.46-9.96-9.96-9.96z"/></svg>
+              </a>
+              <a href="#" class="p-2 rounded-full bg-gray-800 hover:bg-amber-400 hover:text-gray-900 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.8 8s-.2-1.4-.8-2c-.7-.8-1.6-.8-2-0.9-2.8-.2-7-.2-7-.2s-4.2 0-7 .2c-.5 0-1.3.1-2 .9C2.4 6.6 2.2 8 2.2 8S2 9.6 2 11.3v1.4C2 14.4 2.2 16 2.2 16s.2 1.4.8 2c.7.8 1.7.8 2.1.9 1.5.1 6.9.2 6.9.2s4.2 0 7-.2c.5 0 1.3-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.3v-1.4C22 9.6 21.8 8 21.8 8zM9.8 14.5V9.5l4.8 2.5-4.8 2.5z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-semibold">دفتر و نقشه</h5>
+          <div class="mt-4 rounded-xl overflow-hidden border border-gray-700">
+            <iframe class="w-full h-80" src="https://www.google.com/maps/embed?pb=!1m18..." loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- CTA -->
+<section class="py-12 bg-gradient-to-tr from-amber-400 to-pink-500 text-gray-900">
+  <div class="max-w-6xl mx-auto px-6 text-center py-8 rounded-xl shadow-2xl">
+    <h4 class="text-2xl font-bold">آماده‌اید درباره ملک خود صحبت کنیم؟</h4>
+    <p class="mt-2">یک جلسه مشاوره رایگان رزرو کنید — تماس بگیرید.</p>
+    <div class="mt-4">
+      <!-- دکمه تماس -->
+      <a href="tel:+989123456789"
+         style="margin-left: 20px;"
+         class="inline-block px-6 py-3 rounded-md bg-gray-900 text-amber-400 font-bold">
+         تماس
+      </a>
+
+      <!-- دکمه واتساپ -->
+      <a href="https://wa.me/989123456789" target="_blank"
+         class="inline-block px-6 py-3 rounded-md bg-gray-900 text-amber-400 font-bold">
+         واتساپ
+      </a>
+    </div>
+  </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="pt-8 pb-12">
+      <div class="max-w-6xl mx-auto px-6 text-gray-400">
+        <div class="md:flex md:justify-between md:items-center">
+          <div>
+            <div class="font-semibold text-white">اسم املاکی</div>
+            <div class="text-sm">کلیه حقوق محفوظ است © 2025</div>
+          </div>
+          <div class="mt-4 md:mt-0 text-sm">
+            <a href="#" class="mx-2">نمونه قوانین</a>
+            <a href="#" class="mx-2">حریم خصوصی</a>
+            <a href="#" class="mx-2">درباره</a>
+          </div>
+        </div>
+        <div class="mt-6 text-xs text-gray-500">این وبسایت نمونه است و می‌توانید متن‌ها، تصویرها و آدرس‌ها را مطابق نیازتان ویرایش کنید.</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script>
+    // mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+    // theme toggle (simple)
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', ()=>{
+      if(document.documentElement.style.getPropertyValue('--accent') === ''){
+        document.documentElement.style.setProperty('--accent','');
+      }
+      if(document.body.classList.contains('bg-white')){
+        document.body.classList.remove('bg-white','text-gray-900');
+        document.body.classList.add('bg-gradient-to-b','from-gray-900','via-gray-800','to-gray-900','text-gray-100');
+        themeToggle.textContent = 'حالت روشن';
+      } else {
+        document.body.classList.remove('bg-gradient-to-b','from-gray-900','via-gray-800','to-gray-900','text-gray-100');
+        document.body.classList.add('bg-white','text-gray-900');
+        themeToggle.textContent = 'حالت تاریک';
+      }
+    });
+
+    // simple form handling (no backend) — show success message
+    const contactForm = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // basic validation
+      const name = contactForm.name.value.trim();
+      const phone = contactForm.phone.value.trim();
+      if(!name || !phone){
+        alert('لطفا نام و تلفن را وارد کنید.');
+        return;
+      }
+      // show message
+      formMsg.classList.remove('hidden');
+      // reset form after short delay
+      setTimeout(()=>{ contactForm.reset(); formMsg.classList.add('hidden'); }, 2500);
+    });
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>

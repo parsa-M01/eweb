@@ -1,434 +1,434 @@
-{% load static %}
-
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ساخته شده توسط eweb company</title>
-  <meta name="description" content="وبسایت خلاقانه و مدرن یک تراپیست – بدون فرم. رزرو از طریق واتساپ/تلفن. معرفی خدمات، مقالات، رویکرد درمانی، و اطلاعات تماس." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-  <!-- TailwindCSS Play CDN (برای دمو؛ در تولید از بیلد استفاده کنید) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Vazirmatn', 'ui-sans-serif', 'system-ui'] },
-          colors: {
-            brand: {
-              50:'#eefbf7',100:'#d7f5ec',200:'#b0e9d8',300:'#82d8c1',400:'#53c3a7',500:'#2ca990',600:'#1f8675',700:'#1a6a5f',800:'#16564f',900:'#134843'
-            }
-          },
-          boxShadow: {
-            soft: '0 8px 30px rgba(0,0,0,.08)'
-          },
-          container: { center: true, padding: '1rem' }
-        }
-      }
-    }
-  </script>
-  <style>
-    :root { color-scheme: light dark; }
-    html { scroll-behavior: smooth; }
-    .backdrop-blur-10 { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
-    .in-view { opacity: 1 !important; transform: translateY(0) !important; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .fade-up { transition: none; }
-    }
-  </style>
-</head>
-<body class="bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100">
-  <!-- Floating Gradients -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-brand-200 opacity-50 blur-3xl dark:bg-brand-800"></div>
-    <div class="absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-emerald-200 opacity-50 blur-3xl dark:bg-emerald-900"></div>
-  </div>
-
-  <!-- Header / Nav -->
-  <header class="sticky top-0 z-40">
-    <div class="mx-auto mt-3 w-11/12 rounded-2xl border border-slate-200 bg-white/70 p-3 shadow-soft backdrop-blur-10 dark:border-slate-800 dark:bg-slate-900/60">
-      <nav class="container flex items-center justify-between gap-4">
-        <a href="#home" class="group flex items-center gap-3">
-          <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white shadow-md transition group-hover:scale-105">🧠</span>
-          <div>
-            <div class="text-lg font-extrabold">ساخته شده توسط eweb company</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">آرامش • آگاهی • رشد</div>
-          </div>
-        </a>
-        <ul class="hidden items-center gap-6 text-sm font-medium md:flex">
-          <li><a class="hover:text-brand-600" href="#about">درباره من</a></li>
-          <li><a class="hover:text-brand-600" href="#services">خدمات</a></li>
-          <li><a class="hover:text-brand-600" href="#approach">رویکرد</a></li>
-          <li><a class="hover:text-brand-600" href="#faq">سوالات</a></li>
-          <li><a class="hover:text-brand-600" href="#contact">تماس</a></li>
-        </ul>
-        <div class="flex items-center gap-2">
-          <a href="https://wa.me/989108066804" target="_blank" class="hidden rounded-xl border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 transition hover:border-brand-300 hover:bg-brand-50 md:block dark:border-brand-700 dark:text-brand-200 dark:hover:bg-brand-900/40">واتساپ</a>
-          <button id="themeToggle" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800" aria-label="تغییر تم">
-            <span id="iconSun" class="hidden">☀️</span>
-            <span id="iconMoon">🌙</span>
-          </button>
-          <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 md:hidden dark:border-slate-700" aria-label="منو">☰</button>
-        </div>
-      </nav>
-      <!-- Mobile Menu -->
-      <div id="mobileMenu" class="container hidden pt-3 md:hidden">
-        <ul class="grid gap-2 text-sm font-medium">
-          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#about">درباره من</a></li>
-          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#services">خدمات</a></li>
-          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#approach">رویکرد</a></li>
-          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#articles">مقالات</a></li>
-          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#faq">سوالات</a></li>
-          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#contact">تماس</a></li>
-        </ul>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section id="home" class="container mt-12 grid items-center gap-10 md:grid-cols-2">
-    <div class="fade-up">
-      <span class="inline-block rounded-full border border-brand-200 px-3 py-1 text-xs text-brand-700 dark:border-brand-700 dark:text-brand-300">جلسات فردی • زوج درمانی • رشد فردی</span>
-      <h1 class="mt-4 text-3xl font-extrabold leading-relaxed md:text-5xl">
-        قدم به <span class="text-brand-600 dark:text-brand-400">آرامش عمیق</span> و
-        <span class="text-brand-600 dark:text-brand-400">خودشناسی</span>
-      </h1>
-      <p class="mt-4 max-w-xl text-slate-600 dark:text-slate-300">
-        اینجا فضای امن شماست برای دیدن، شنیدن و رشد. با رویکرد علمی و انسانی، به شما کمک می‌کنم الگوهای فرساینده را بشناسید و مسیر زندگی معنادارتر بسازید.
-      </p>
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#services" class="rounded-2xl bg-brand-600 px-6 py-3 text-sm font-bold text-white shadow-soft transition hover:translate-y-0.5 hover:bg-brand-700">مشاهده خدمات</a>
-        <a href="#contact" class="rounded-2xl border border-slate-200 px-6 py-3 text-sm font-bold transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">اطلاعات تماس</a>
-      </div>
-      <div class="mt-8 flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-        <div class="flex items-center gap-2">⭐️⭐️⭐️⭐️⭐️ <span>رضایت مراجعین</span></div>
-        <div class="h-1 w-1 rounded-full bg-slate-300"></div>
-        <div>۸+ سال تجربه</div>
-      </div>
-    </div>
-    <div class="relative fade-up">
-      <div class="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 shadow-soft dark:border-slate-800">
+{#{% load static %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="fa" dir="rtl">#}
+{#<head>#}
+{#  <meta charset="utf-8" />#}
+{#  <meta name="viewport" content="width=device-width, initial-scale=1" />#}
+{#  <title>ساخته شده توسط eweb company</title>#}
+{#  <meta name="description" content="وبسایت خلاقانه و مدرن یک تراپیست – بدون فرم. رزرو از طریق واتساپ/تلفن. معرفی خدمات، مقالات، رویکرد درمانی، و اطلاعات تماس." />#}
+{#  <link rel="preconnect" href="https://fonts.googleapis.com">#}
+{#  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>#}
+{#  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">#}
+{#  <!-- TailwindCSS Play CDN (برای دمو؛ در تولید از بیلد استفاده کنید) -->#}
+{#  <script src="https://cdn.tailwindcss.com"></script>#}
+{#  <script>#}
+{#    tailwind.config = {#}
+{#      darkMode: 'class',#}
+{#      theme: {#}
+{#        extend: {#}
+{#          fontFamily: { sans: ['Vazirmatn', 'ui-sans-serif', 'system-ui'] },#}
+{#          colors: {#}
+{#            brand: {#}
+{#              50:'#eefbf7',100:'#d7f5ec',200:'#b0e9d8',300:'#82d8c1',400:'#53c3a7',500:'#2ca990',600:'#1f8675',700:'#1a6a5f',800:'#16564f',900:'#134843'#}
+{#            }#}
+{#          },#}
+{#          boxShadow: {#}
+{#            soft: '0 8px 30px rgba(0,0,0,.08)'#}
+{#          },#}
+{#          container: { center: true, padding: '1rem' }#}
+{#        }#}
+{#      }#}
+{#    }#}
+{#  </script>#}
+{#  <style>#}
+{#    :root { color-scheme: light dark; }#}
+{#    html { scroll-behavior: smooth; }#}
+{#    .backdrop-blur-10 { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }#}
+{#    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }#}
+{#    .in-view { opacity: 1 !important; transform: translateY(0) !important; }#}
+{#    @media (prefers-reduced-motion: reduce) {#}
+{#      html { scroll-behavior: auto; }#}
+{#      .fade-up { transition: none; }#}
+{#    }#}
+{#  </style>#}
+{#</head>#}
+{#<body class="bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100">#}
+{#  <!-- Floating Gradients -->#}
+{#  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">#}
+{#    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-brand-200 opacity-50 blur-3xl dark:bg-brand-800"></div>#}
+{#    <div class="absolute top-1/3 -right-24 h-72 w-72 rounded-full bg-emerald-200 opacity-50 blur-3xl dark:bg-emerald-900"></div>#}
+{#  </div>#}
+{##}
+{#  <!-- Header / Nav -->#}
+{#  <header class="sticky top-0 z-40">#}
+{#    <div class="mx-auto mt-3 w-11/12 rounded-2xl border border-slate-200 bg-white/70 p-3 shadow-soft backdrop-blur-10 dark:border-slate-800 dark:bg-slate-900/60">#}
+{#      <nav class="container flex items-center justify-between gap-4">#}
+{#        <a href="#home" class="group flex items-center gap-3">#}
+{#          <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white shadow-md transition group-hover:scale-105">🧠</span>#}
+{#          <div>#}
+{#            <div class="text-lg font-extrabold">ساخته شده توسط eweb company</div>#}
+{#            <div class="text-xs text-slate-500 dark:text-slate-400">آرامش • آگاهی • رشد</div>#}
+{#          </div>#}
+{#        </a>#}
+{#        <ul class="hidden items-center gap-6 text-sm font-medium md:flex">#}
+{#          <li><a class="hover:text-brand-600" href="#about">درباره من</a></li>#}
+{#          <li><a class="hover:text-brand-600" href="#services">خدمات</a></li>#}
+{#          <li><a class="hover:text-brand-600" href="#approach">رویکرد</a></li>#}
+{#          <li><a class="hover:text-brand-600" href="#faq">سوالات</a></li>#}
+{#          <li><a class="hover:text-brand-600" href="#contact">تماس</a></li>#}
+{#        </ul>#}
+{#        <div class="flex items-center gap-2">#}
+{#          <a href="https://wa.me/989108066804" target="_blank" class="hidden rounded-xl border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 transition hover:border-brand-300 hover:bg-brand-50 md:block dark:border-brand-700 dark:text-brand-200 dark:hover:bg-brand-900/40">واتساپ</a>#}
+{#          <button id="themeToggle" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800" aria-label="تغییر تم">#}
+{#            <span id="iconSun" class="hidden">☀️</span>#}
+{#            <span id="iconMoon">🌙</span>#}
+{#          </button>#}
+{#          <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 md:hidden dark:border-slate-700" aria-label="منو">☰</button>#}
+{#        </div>#}
+{#      </nav>#}
+{#      <!-- Mobile Menu -->#}
+{#      <div id="mobileMenu" class="container hidden pt-3 md:hidden">#}
+{#        <ul class="grid gap-2 text-sm font-medium">#}
+{#          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#about">درباره من</a></li>#}
+{#          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#services">خدمات</a></li>#}
+{#          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#approach">رویکرد</a></li>#}
+{#          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#articles">مقالات</a></li>#}
+{#          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#faq">سوالات</a></li>#}
+{#          <li><a class="block rounded-xl px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-800" href="#contact">تماس</a></li>#}
+{#        </ul>#}
+{#      </div>#}
+{#    </div>#}
+{#  </header>#}
+{##}
+{#  <!-- Hero -->#}
+{#  <section id="home" class="container mt-12 grid items-center gap-10 md:grid-cols-2">#}
+{#    <div class="fade-up">#}
+{#      <span class="inline-block rounded-full border border-brand-200 px-3 py-1 text-xs text-brand-700 dark:border-brand-700 dark:text-brand-300">جلسات فردی • زوج درمانی • رشد فردی</span>#}
+{#      <h1 class="mt-4 text-3xl font-extrabold leading-relaxed md:text-5xl">#}
+{#        قدم به <span class="text-brand-600 dark:text-brand-400">آرامش عمیق</span> و#}
+{#        <span class="text-brand-600 dark:text-brand-400">خودشناسی</span>#}
+{#      </h1>#}
+{#      <p class="mt-4 max-w-xl text-slate-600 dark:text-slate-300">#}
+{#        اینجا فضای امن شماست برای دیدن، شنیدن و رشد. با رویکرد علمی و انسانی، به شما کمک می‌کنم الگوهای فرساینده را بشناسید و مسیر زندگی معنادارتر بسازید.#}
+{#      </p>#}
+{#      <div class="mt-8 flex flex-wrap items-center gap-3">#}
+{#        <a href="#services" class="rounded-2xl bg-brand-600 px-6 py-3 text-sm font-bold text-white shadow-soft transition hover:translate-y-0.5 hover:bg-brand-700">مشاهده خدمات</a>#}
+{#        <a href="#contact" class="rounded-2xl border border-slate-200 px-6 py-3 text-sm font-bold transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">اطلاعات تماس</a>#}
+{#      </div>#}
+{#      <div class="mt-8 flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">#}
+{#        <div class="flex items-center gap-2">⭐️⭐️⭐️⭐️⭐️ <span>رضایت مراجعین</span></div>#}
+{#        <div class="h-1 w-1 rounded-full bg-slate-300"></div>#}
+{#        <div>۸+ سال تجربه</div>#}
+{#      </div>#}
+{#    </div>#}
+{#    <div class="relative fade-up">#}
+{#      <div class="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 shadow-soft dark:border-slate-800">#}
 {#       <images src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1600&auto=format&fit=crop" alt="فضایی آرام و مینیمال برای تراپی" class="h-full w-full object-cover" />#}
-        <img src="{% static 'images/file1.jpg' %}" alt="فضایی آرام و مینیمال برای تراپی" class="h-full w-full object-cover" />
-
-
-      </div>
-      <div class="absolute -bottom-6 -left-6 hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-soft md:block dark:border-slate-800 dark:bg-slate-900">
-        <p class="text-sm font-semibold">جلسات آنلاین و حضوری</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400">انعطاف‌پذیر با زمان شما</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Trust / Badges -->
-<section class="container mt-16">
-  <div class="grid gap-4 rounded-3xl border border-slate-200 bg-white/60 p-6 shadow-soft md:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/50">
-
-    <div class="fade-up flex flex-col items-center text-center">
-      <div class="text-2xl">🎓</div>
-      <h3 class="mt-2 text-lg font-bold">مدارک معتبر</h3>
-      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">عضو سازمان نظام روانشناسی، دوره‌های ACT / CBT / EFT.</p>
-    </div>
-
-    <div class="fade-up flex flex-col items-center text-center">
-      <div class="text-2xl">🔒</div>
-      <h3 class="mt-2 text-lg font-bold">محرمانگی کامل</h3>
-      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">تعهد اخلاقی و حرفه‌ای به حفظ حریم خصوصی شما.</p>
-    </div>
-
-    <div class="fade-up flex flex-col items-center text-center">
-      <div class="text-2xl">🕰️</div>
-      <h3 class="mt-2 text-lg font-bold">زمان‌بندی منعطف</h3>
-      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">جلسات آنلاین یا حضوری در ساعات هماهنگ با شما.</p>
-    </div>
-
-  </div>
-</section>
-
-
-
-<section id="services" class="container mt-20">
-  <div class="fade-up text-center">
-    <h2 class="text-2xl font-extrabold md:text-3xl">خدمات</h2>
-    <p class="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
-      تمرکز روی نتایج ملموس؛ بدون پیچیدگی اضافی. هر خدمت به‌طور شفاف توضیح داده شده است.
-    </p>
-  </div>
-
-  <div class="mt-10 grid gap-6 md:grid-cols-3">
-    <!-- Service Card -->
-    <article class="fade-up group flex flex-col items-center text-center rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
-      <div class="text-3xl">👤</div>
-      <h3 class="mt-3 text-lg font-bold">تراپی فردی</h3>
-      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-        افسردگی، اضطراب، عزت‌نفس، تعارض‌های درونی، مدیریت استرس.
-      </p>
-      <ul class="mt-4 list-none text-sm text-slate-600 dark:text-slate-300 space-y-2">
-        <li class="text-center transition duration-200 hover:text-indigo-500 hover:translate-x-1">رویکرد: CBT + ACT</li>
-        <li class="text-center transition duration-200 hover:text-indigo-500 hover:translate-x-1">جلسات ۵۰ دقیقه‌ای</li>
-        <li class="text-center transition duration-200 hover:text-indigo-500 hover:translate-x-1">آنلاین یا حضوری</li>
-      </ul>
-    </article>
-
-    <article class="fade-up group flex flex-col items-center text-center rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
-      <div class="text-3xl">🤝</div>
-      <h3 class="mt-3 text-lg font-bold">زوج‌درمانی</h3>
-      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-        بهبود ارتباط، حل تعارض، بازسازی صمیمیت بر اساس EFT.
-      </p>
-      <ul class="mt-4 list-none text-sm text-slate-600 dark:text-slate-300 text-right space-y-2">
-        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">پکیج ۸ جلسه‌ای</li>
-        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">تکلیف‌های بین جلسات</li>
-        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">جلسات مشترک و فردی</li>
-      </ul>
-    </article>
-
-    <article class="fade-up group flex flex-col items-center text-center rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
-      <div class="text-3xl">🎯</div>
-      <h3 class="mt-3 text-lg font-bold">کوچینگ رشد فردی</h3>
-      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-        وضوح هدف، نظم شخصی، عادت‌سازی و اجرا با چارچوب‌های علمی.
-      </p>
-      <ul class="mt-4 list-none text-sm text-slate-600 dark:text-slate-300 text-right space-y-2">
-        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">برنامه‌ عملی هفتگی</li>
-        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">پیگیری پیامکی</li>
-        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">بسته ۴ یا ۱۲ هفته‌ای</li>
-      </ul>
-    </article>
-  </div>
-</section>
-
-
-
-  <!-- Approach / Method -->
-<section id="approach" class="container mt-20">
-  <div class="grid items-center gap-10 md:grid-cols-2">
-
-    <!-- متن -->
-    <div class="order-2 fade-up md:order-1 text-center flex flex-col items-center">
-      <h2 class="text-2xl font-extrabold md:text-3xl">رویکرد درمانی</h2>
-      <p class="mt-3 max-w-xl text-slate-600 dark:text-slate-300">
-        ترکیب مداخلات مبتنی بر شواهد با توجه انسانی. ساختن ائتلاف درمانی امن، هدف‌گذاری روشن، و پایش پیشرفت.
-      </p>
-      <div class="mt-6 grid gap-3 w-full max-w-md">
-        <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-          <p class="text-sm font-bold"> ارزیابی دقیق</p>
-          <p class="text-sm text-slate-600 dark:text-slate-300" style="margin-top: 5px">شناسایی الگوها، محرک‌ها و نیازها</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-          <p class="text-sm font-bold"> طرح درمان شفاف</p>
-          <p class="text-sm text-slate-600 dark:text-slate-300" style="margin-top: 5px">هدف‌های قابل‌سنجش و مسیر مشخص</p>
-        </div>
-        <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-          <p class="text-sm font-bold"> تمرین و ادغام</p>
-          <p class="text-sm text-slate-600 dark:text-slate-300" style="margin-top: 5px">ابزارهای کاربردی برای زندگی روزمره</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- تصویر -->
-    <div class="order-1 fade-up md:order-2">
-      <div class="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 shadow-soft dark:border-slate-800">
-        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop"
-             alt="اتاق درمان آرام و مینیمال"
-             class="h-full w-full object-cover" />
-      </div>
-    </div>
-
-  </div>
-</section>
-
-  <!-- Quotes / Callouts -->
-  <section class="container mt-20">
-    <div class="fade-up rounded-3xl bg-gradient-to-l from-brand-50 to-emerald-50 p-8 shadow-soft dark:from-slate-900 dark:to-slate-800">
-      <p class="text-center text-lg font-semibold md:text-xl">«تغییر از لحظه‌ای شروع می‌شود که با مهربانی و شجاعت به حقیقت خود نگاه می‌کنیم.»</p>
-    </div>
-  </section>
-پ
-  <!-- About Me -->
-  <section id="about" class="container mt-20">
-    <div class="grid items-center gap-10 md:grid-cols-2">
-      <!-- متن -->
-      <div class="fade-up">
-        <h2 class="text-2xl font-extrabold md:text-3xl">درباره من</h2>
-        <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
-          من [اسم شما] هستم؛ روان‌شناس و تراپیست با بیش از n سال تجربه در همراهی
-          افراد در مسیر رشد، آرامش و خودشناسی. باور دارم که هر انسان در درون خود ظرفیت
-          تغییر و شفا دارد، تنها کافی است در محیطی امن و پذیرنده شنیده شود.
-        </p>
-        <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-          در جلساتم از رویکردهای علمی مانند CBT، ACT و EFT استفاده می‌کنم و تمرکزم
-          بر این است که مراجعینم نه‌تنها مشکلات را حل کنند، بلکه ابزارهایی پایدار برای
-          زندگی معنادارتر بیاموزند.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3 text-sm">
-          <span class="rounded-full bg-brand-100 px-4 py-2 text-brand-700 dark:bg-brand-800 dark:text-brand-200">🎓 دارای مدارک معتبر</span>
-          <span class="rounded-full bg-brand-100 px-4 py-2 text-brand-700 dark:bg-brand-800 dark:text-brand-200">🔒 تعهد به محرمانگی</span>
-          <span class="rounded-full bg-brand-100 px-4 py-2 text-brand-700 dark:bg-brand-800 dark:text-brand-200">🌍 جلسات آنلاین و حضوری</span>
-        </div>
-      </div>
-      <!-- تصویر -->
-      <div class="fade-up">
-        <div class="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 shadow-soft dark:border-slate-800">
+{#        <img src="{% static 'images/file1.jpg' %}" alt="فضایی آرام و مینیمال برای تراپی" class="h-full w-full object-cover" />#}
+{##}
+{##}
+{#      </div>#}
+{#      <div class="absolute -bottom-6 -left-6 hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-soft md:block dark:border-slate-800 dark:bg-slate-900">#}
+{#        <p class="text-sm font-semibold">جلسات آنلاین و حضوری</p>#}
+{#        <p class="text-xs text-slate-500 dark:text-slate-400">انعطاف‌پذیر با زمان شما</p>#}
+{#      </div>#}
+{#    </div>#}
+{#  </section>#}
+{##}
+{#  <!-- Trust / Badges -->#}
+{#<section class="container mt-16">#}
+{#  <div class="grid gap-4 rounded-3xl border border-slate-200 bg-white/60 p-6 shadow-soft md:grid-cols-3 dark:border-slate-800 dark:bg-slate-900/50">#}
+{##}
+{#    <div class="fade-up flex flex-col items-center text-center">#}
+{#      <div class="text-2xl">🎓</div>#}
+{#      <h3 class="mt-2 text-lg font-bold">مدارک معتبر</h3>#}
+{#      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">عضو سازمان نظام روانشناسی، دوره‌های ACT / CBT / EFT.</p>#}
+{#    </div>#}
+{##}
+{#    <div class="fade-up flex flex-col items-center text-center">#}
+{#      <div class="text-2xl">🔒</div>#}
+{#      <h3 class="mt-2 text-lg font-bold">محرمانگی کامل</h3>#}
+{#      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">تعهد اخلاقی و حرفه‌ای به حفظ حریم خصوصی شما.</p>#}
+{#    </div>#}
+{##}
+{#    <div class="fade-up flex flex-col items-center text-center">#}
+{#      <div class="text-2xl">🕰️</div>#}
+{#      <h3 class="mt-2 text-lg font-bold">زمان‌بندی منعطف</h3>#}
+{#      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">جلسات آنلاین یا حضوری در ساعات هماهنگ با شما.</p>#}
+{#    </div>#}
+{##}
+{#  </div>#}
+{#</section>#}
+{##}
+{##}
+{##}
+{#<section id="services" class="container mt-20">#}
+{#  <div class="fade-up text-center">#}
+{#    <h2 class="text-2xl font-extrabold md:text-3xl">خدمات</h2>#}
+{#    <p class="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">#}
+{#      تمرکز روی نتایج ملموس؛ بدون پیچیدگی اضافی. هر خدمت به‌طور شفاف توضیح داده شده است.#}
+{#    </p>#}
+{#  </div>#}
+{##}
+{#  <div class="mt-10 grid gap-6 md:grid-cols-3">#}
+{#    <!-- Service Card -->#}
+{#    <article class="fade-up group flex flex-col items-center text-center rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">#}
+{#      <div class="text-3xl">👤</div>#}
+{#      <h3 class="mt-3 text-lg font-bold">تراپی فردی</h3>#}
+{#      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">#}
+{#        افسردگی، اضطراب، عزت‌نفس، تعارض‌های درونی، مدیریت استرس.#}
+{#      </p>#}
+{#      <ul class="mt-4 list-none text-sm text-slate-600 dark:text-slate-300 space-y-2">#}
+{#        <li class="text-center transition duration-200 hover:text-indigo-500 hover:translate-x-1">رویکرد: CBT + ACT</li>#}
+{#        <li class="text-center transition duration-200 hover:text-indigo-500 hover:translate-x-1">جلسات ۵۰ دقیقه‌ای</li>#}
+{#        <li class="text-center transition duration-200 hover:text-indigo-500 hover:translate-x-1">آنلاین یا حضوری</li>#}
+{#      </ul>#}
+{#    </article>#}
+{##}
+{#    <article class="fade-up group flex flex-col items-center text-center rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">#}
+{#      <div class="text-3xl">🤝</div>#}
+{#      <h3 class="mt-3 text-lg font-bold">زوج‌درمانی</h3>#}
+{#      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">#}
+{#        بهبود ارتباط، حل تعارض، بازسازی صمیمیت بر اساس EFT.#}
+{#      </p>#}
+{#      <ul class="mt-4 list-none text-sm text-slate-600 dark:text-slate-300 text-right space-y-2">#}
+{#        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">پکیج ۸ جلسه‌ای</li>#}
+{#        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">تکلیف‌های بین جلسات</li>#}
+{#        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">جلسات مشترک و فردی</li>#}
+{#      </ul>#}
+{#    </article>#}
+{##}
+{#    <article class="fade-up group flex flex-col items-center text-center rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">#}
+{#      <div class="text-3xl">🎯</div>#}
+{#      <h3 class="mt-3 text-lg font-bold">کوچینگ رشد فردی</h3>#}
+{#      <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">#}
+{#        وضوح هدف، نظم شخصی، عادت‌سازی و اجرا با چارچوب‌های علمی.#}
+{#      </p>#}
+{#      <ul class="mt-4 list-none text-sm text-slate-600 dark:text-slate-300 text-right space-y-2">#}
+{#        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">برنامه‌ عملی هفتگی</li>#}
+{#        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">پیگیری پیامکی</li>#}
+{#        <li class="transition text-center duration-200 hover:text-indigo-500 hover:translate-x-1">بسته ۴ یا ۱۲ هفته‌ای</li>#}
+{#      </ul>#}
+{#    </article>#}
+{#  </div>#}
+{#</section>#}
+{##}
+{##}
+{##}
+{#  <!-- Approach / Method -->#}
+{#<section id="approach" class="container mt-20">#}
+{#  <div class="grid items-center gap-10 md:grid-cols-2">#}
+{##}
+{#    <!-- متن -->#}
+{#    <div class="order-2 fade-up md:order-1 text-center flex flex-col items-center">#}
+{#      <h2 class="text-2xl font-extrabold md:text-3xl">رویکرد درمانی</h2>#}
+{#      <p class="mt-3 max-w-xl text-slate-600 dark:text-slate-300">#}
+{#        ترکیب مداخلات مبتنی بر شواهد با توجه انسانی. ساختن ائتلاف درمانی امن، هدف‌گذاری روشن، و پایش پیشرفت.#}
+{#      </p>#}
+{#      <div class="mt-6 grid gap-3 w-full max-w-md">#}
+{#        <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">#}
+{#          <p class="text-sm font-bold"> ارزیابی دقیق</p>#}
+{#          <p class="text-sm text-slate-600 dark:text-slate-300" style="margin-top: 5px">شناسایی الگوها، محرک‌ها و نیازها</p>#}
+{#        </div>#}
+{#        <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">#}
+{#          <p class="text-sm font-bold"> طرح درمان شفاف</p>#}
+{#          <p class="text-sm text-slate-600 dark:text-slate-300" style="margin-top: 5px">هدف‌های قابل‌سنجش و مسیر مشخص</p>#}
+{#        </div>#}
+{#        <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">#}
+{#          <p class="text-sm font-bold"> تمرین و ادغام</p>#}
+{#          <p class="text-sm text-slate-600 dark:text-slate-300" style="margin-top: 5px">ابزارهای کاربردی برای زندگی روزمره</p>#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- تصویر -->#}
+{#    <div class="order-1 fade-up md:order-2">#}
+{#      <div class="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 shadow-soft dark:border-slate-800">#}
+{#        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop"#}
+{#             alt="اتاق درمان آرام و مینیمال"#}
+{#             class="h-full w-full object-cover" />#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#  </div>#}
+{#</section>#}
+{##}
+{#  <!-- Quotes / Callouts -->#}
+{#  <section class="container mt-20">#}
+{#    <div class="fade-up rounded-3xl bg-gradient-to-l from-brand-50 to-emerald-50 p-8 shadow-soft dark:from-slate-900 dark:to-slate-800">#}
+{#      <p class="text-center text-lg font-semibold md:text-xl">«تغییر از لحظه‌ای شروع می‌شود که با مهربانی و شجاعت به حقیقت خود نگاه می‌کنیم.»</p>#}
+{#    </div>#}
+{#  </section>#}
+{#پ#}
+{#  <!-- About Me -->#}
+{#  <section id="about" class="container mt-20">#}
+{#    <div class="grid items-center gap-10 md:grid-cols-2">#}
+{#      <!-- متن -->#}
+{#      <div class="fade-up">#}
+{#        <h2 class="text-2xl font-extrabold md:text-3xl">درباره من</h2>#}
+{#        <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">#}
+{#          من [اسم شما] هستم؛ روان‌شناس و تراپیست با بیش از n سال تجربه در همراهی#}
+{#          افراد در مسیر رشد، آرامش و خودشناسی. باور دارم که هر انسان در درون خود ظرفیت#}
+{#          تغییر و شفا دارد، تنها کافی است در محیطی امن و پذیرنده شنیده شود.#}
+{#        </p>#}
+{#        <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">#}
+{#          در جلساتم از رویکردهای علمی مانند CBT، ACT و EFT استفاده می‌کنم و تمرکزم#}
+{#          بر این است که مراجعینم نه‌تنها مشکلات را حل کنند، بلکه ابزارهایی پایدار برای#}
+{#          زندگی معنادارتر بیاموزند.#}
+{#        </p>#}
+{#        <div class="mt-6 flex flex-wrap gap-3 text-sm">#}
+{#          <span class="rounded-full bg-brand-100 px-4 py-2 text-brand-700 dark:bg-brand-800 dark:text-brand-200">🎓 دارای مدارک معتبر</span>#}
+{#          <span class="rounded-full bg-brand-100 px-4 py-2 text-brand-700 dark:bg-brand-800 dark:text-brand-200">🔒 تعهد به محرمانگی</span>#}
+{#          <span class="rounded-full bg-brand-100 px-4 py-2 text-brand-700 dark:bg-brand-800 dark:text-brand-200">🌍 جلسات آنلاین و حضوری</span>#}
+{#        </div>#}
+{#      </div>#}
+{#      <!-- تصویر -->#}
+{#      <div class="fade-up">#}
+{#        <div class="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 shadow-soft dark:border-slate-800">#}
 {#          <img src="https://images.unsplash.com/photo-1524492449090-1a065f3a54ae?q=80&w=1600&auto=format&fit=crop"#}
 {#               alt="عکسی نمادین از تراپیست در حال نوشتن یا مطالعه"#}
 {#               class="h-full w-full object-cover" />#}
-          <img src="{% static 'images/file2.jpg' %}"
-               alt="عکسی نمادین از تراپیست در حال نوشتن یا مطالعه"
-               class="h-full w-full object-cover" />
-
-        </div>
-
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials (Static, no form) -->
-  <section class="container mt-20">
-    <div class="fade-up text-center">
-      <h2 class="text-2xl font-extrabold md:text-3xl">نظرات مراجعین</h2>
-      <p class="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">برای حفظ حریم خصوصی، اسامی اورده نشده اند</p>
-    </div>
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      <figure class="fade-up rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
-        <blockquote class="text-sm text-slate-700 dark:text-slate-300">صبور، مهربون، خوش برخورد هر چی بگم کم گفتم</blockquote>
-        <figcaption class="mt-3 text-xs text-slate-500">— اقا، ۳۲ ساله</figcaption>
-      </figure>
-      <figure class="fade-up rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
-        <blockquote class="text-sm text-slate-700 dark:text-slate-300">جلسات زوج‌درمانی ما را به گفت‌وگو برگرداند. حس می‌کنم دوباره هم‌تیم شده‌ایم</blockquote>
-        <figcaption class="mt-3 text-xs text-slate-500">— زوج، ۳۰ و ۲۹ ساله</figcaption>
-      </figure>
-      <figure class="fade-up rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">
-        <blockquote class="text-sm text-slate-700 dark:text-slate-300">واقعا لقب بهترین تراپیست حقشون هست</blockquote>
-        <figcaption class="mt-3 text-xs text-slate-500">— خانم، ۱۸ ساله</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="container mt-20">
-    <div class="fade-up text-center">
-      <h2 class="text-2xl font-extrabold md:text-3xl">سوالات پرتکرار</h2>
-      <p class="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">پاسخ‌های کوتاه و روشن؛ بدون پیچیدگی.</p>
-    </div>
-    <div class="mt-8 space-y-3">
-      <!-- Item -->
-      <details class="fade-up group rounded-2xl border border-slate-200 p-5 open:bg-white dark:border-slate-800 dark:open:bg-slate-900">
-        <summary class="cursor-pointer select-none text-sm font-bold">مدت و هزینه جلسات چقدر است؟</summary>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">جلسات معمولاً ۵۰ دقیقه‌ای هستند. هزینه به نوع خدمت بستگی دارد و به‌صورت شفاف در تماس اولیه اعلام می‌شود.</p>
-      </details>
-      <details class="fade-up group rounded-2xl border border-slate-200 p-5 open:bg-white dark:border-slate-800 dark:open:bg-slate-900">
-        <summary class="cursor-pointer select-none text-sm font-bold">جلسات آنلاین ممکن است مؤثر باشد؟</summary>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">بله. با ساختار مناسب و ارتباط تصویری پایدار، نتایج قابل‌مقایسه‌ای با حضوری دارد.</p>
-      </details>
-      <details class="fade-up group rounded-2xl border border-slate-200 p-5 open:bg-white dark:border-slate-800 dark:open:bg-slate-900">
-        <summary class="cursor-pointer select-none text-sm font-bold">اگر تجربه‌ی قبلی ناخوشایند داشته‌ام چه؟</summary>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">قابل‌درک است. با سرعت و حد امن شما پیش می‌رویم و حق انتخاب همواره با شماست.</p>
-      </details>
-    </div>
-  </section>
-
-
-
-  <section id="contact" class="py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 bg-white/70 dark:bg-slate-900/50 backdrop-blur grid lg:grid-cols-2 gap-10 items-center">
-        <div class="space-y-5">
-          <h2 class="text-3xl font-extrabold">گفت‌وگو را همین امروز شروع کنیم</h2>
-          <p class="text-slate-600 dark:text-slate-300">برای رزرو زمان، از یکی از مسیرهای زیر استفاده کنید. هیچ فرمی در کار نیست؛ مستقیم ارتباط می‌گیریم.</p>
-<!--          <ul class="space-y-3 text-sm">-->
-<!--            <li class="flex items-center gap-3">-->
-<!--              <span class="size-9 rounded-xl bg-primary-100 text-primary-700 grid place-items-center dark:bg-primary-900/30 dark:text-primary-300">📞</span>-->
-<!--              <a href="tel:+989121234567" class="hover:underline">+98 912 123 4567</a>-->
-<!--            </li>-->
-<!--            <li class="flex items-center gap-3">-->
-<!--              <span class="size-9 rounded-xl bg-primary-100 text-primary-700 grid place-items-center dark:bg-primary-900/30 dark:text-primary-300">💬</span>-->
-<!--              <a href="https://wa.me/989121234567" class="hover:underline">برای پیام در واتساپ کلیک کنید</a>-->
-<!--            </li>-->
-<!--            <li class="flex items-center gap-3">-->
-<!--              <span class="size-9 rounded-xl bg-primary-100 text-primary-700 grid place-items-center dark:bg-primary-900/30 dark:text-primary-300">✉️</span>-->
-<!--              <a href="mailto:hello@nazaninrad.clinic" class="hover:underline">برای پیام به تلگرام کلیک کنید</a>-->
-<!--            </li>-->
-<!--          </ul>-->
-          <div class="mt-6 space-y-4  p-6 rounded-xl">
-            <div><span class="font-semibold">📍 آدرس:</span> تهران، خیابان نمونه، پلاک ۱۲۳</div>
-            <div><span class="font-semibold" >📞 تلفن:</span >  <span dir="ltr">+98 21 1234 5678</span></div>
-            <div><a href="https://t.me/eweb_company"><span class="font-semibold">📧 تلگرام:</span> برای پیام در تلگرام اینجا کلیک کنید</a></div>
-            <div><a href="https://wa.me/989108066804"><span class="font-semibold">💬 واتساپ:</span> برای پیام در واتساپ اینجا کلیک کنید</a></div>
-            <div><span class="font-semibold">🕒 ساعات کاری:</span> شنبه تا پنجشنبه، ۹ صبح تا ۶ عصر</div>
-          </div>
-
-        </div>
-        <div class="relative">
-          <div class="aspect-video rounded-3xl overflow-hidden shadow-2xl">
-             <iframe title="موقعیت کلینیک" src="https://www.google.com/maps?q=Tehran&output=embed" class="h-72 w-full"></iframe>-->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-
-  <!-- Footer -->
-  <footer class="container mt-10 mb-10">
-    <div class="rounded-3xl border border-slate-200 bg-white/70 p-6 text-center text-sm text-slate-500 shadow-soft dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
-      <p>تمامی حقوق این وبسایت دمو متعلق به eweb company هست</p>
-      <div class="mt-2 font-bold">ساخته شده توسط Eweb Company</div>
-    </div>
-  </footer>
-
-  <script>
-    // Dark Mode with localStorage
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const iconSun = document.getElementById('iconSun');
-    const iconMoon = document.getElementById('iconMoon');
-    const storedTheme = localStorage.getItem('theme');
-
-    const setThemeUI = (dark) => {
-      iconSun.classList.toggle('hidden', !dark);
-      iconMoon.classList.toggle('hidden', dark);
-    };
-
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-      root.classList.add('dark'); setThemeUI(true);
-    } else { root.classList.remove('dark'); setThemeUI(false); }
-
-    themeToggle.addEventListener('click', () => {
-      const willDark = !root.classList.contains('dark');
-      root.classList.toggle('dark', willDark);
-      localStorage.setItem('theme', willDark ? 'dark' : 'light');
-      setThemeUI(willDark);
-    });
-
-    // Mobile menu
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
-    // Intersection animations (fade-up)
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in-view');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+{#          <img src="{% static 'images/file2.jpg' %}"#}
+{#               alt="عکسی نمادین از تراپیست در حال نوشتن یا مطالعه"#}
+{#               class="h-full w-full object-cover" />#}
+{##}
+{#        </div>#}
+{##}
+{##}
+{##}
+{#      </div>#}
+{#    </div>#}
+{#  </section>#}
+{##}
+{#  <!-- Testimonials (Static, no form) -->#}
+{#  <section class="container mt-20">#}
+{#    <div class="fade-up text-center">#}
+{#      <h2 class="text-2xl font-extrabold md:text-3xl">نظرات مراجعین</h2>#}
+{#      <p class="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">برای حفظ حریم خصوصی، اسامی اورده نشده اند</p>#}
+{#    </div>#}
+{#    <div class="mt-10 grid gap-6 md:grid-cols-3">#}
+{#      <figure class="fade-up rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">#}
+{#        <blockquote class="text-sm text-slate-700 dark:text-slate-300">صبور، مهربون، خوش برخورد هر چی بگم کم گفتم</blockquote>#}
+{#        <figcaption class="mt-3 text-xs text-slate-500">— اقا، ۳۲ ساله</figcaption>#}
+{#      </figure>#}
+{#      <figure class="fade-up rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">#}
+{#        <blockquote class="text-sm text-slate-700 dark:text-slate-300">جلسات زوج‌درمانی ما را به گفت‌وگو برگرداند. حس می‌کنم دوباره هم‌تیم شده‌ایم</blockquote>#}
+{#        <figcaption class="mt-3 text-xs text-slate-500">— زوج، ۳۰ و ۲۹ ساله</figcaption>#}
+{#      </figure>#}
+{#      <figure class="fade-up rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-slate-900">#}
+{#        <blockquote class="text-sm text-slate-700 dark:text-slate-300">واقعا لقب بهترین تراپیست حقشون هست</blockquote>#}
+{#        <figcaption class="mt-3 text-xs text-slate-500">— خانم، ۱۸ ساله</figcaption>#}
+{#      </figure>#}
+{#    </div>#}
+{#  </section>#}
+{##}
+{#  <!-- FAQ -->#}
+{#  <section id="faq" class="container mt-20">#}
+{#    <div class="fade-up text-center">#}
+{#      <h2 class="text-2xl font-extrabold md:text-3xl">سوالات پرتکرار</h2>#}
+{#      <p class="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">پاسخ‌های کوتاه و روشن؛ بدون پیچیدگی.</p>#}
+{#    </div>#}
+{#    <div class="mt-8 space-y-3">#}
+{#      <!-- Item -->#}
+{#      <details class="fade-up group rounded-2xl border border-slate-200 p-5 open:bg-white dark:border-slate-800 dark:open:bg-slate-900">#}
+{#        <summary class="cursor-pointer select-none text-sm font-bold">مدت و هزینه جلسات چقدر است؟</summary>#}
+{#        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">جلسات معمولاً ۵۰ دقیقه‌ای هستند. هزینه به نوع خدمت بستگی دارد و به‌صورت شفاف در تماس اولیه اعلام می‌شود.</p>#}
+{#      </details>#}
+{#      <details class="fade-up group rounded-2xl border border-slate-200 p-5 open:bg-white dark:border-slate-800 dark:open:bg-slate-900">#}
+{#        <summary class="cursor-pointer select-none text-sm font-bold">جلسات آنلاین ممکن است مؤثر باشد؟</summary>#}
+{#        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">بله. با ساختار مناسب و ارتباط تصویری پایدار، نتایج قابل‌مقایسه‌ای با حضوری دارد.</p>#}
+{#      </details>#}
+{#      <details class="fade-up group rounded-2xl border border-slate-200 p-5 open:bg-white dark:border-slate-800 dark:open:bg-slate-900">#}
+{#        <summary class="cursor-pointer select-none text-sm font-bold">اگر تجربه‌ی قبلی ناخوشایند داشته‌ام چه؟</summary>#}
+{#        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">قابل‌درک است. با سرعت و حد امن شما پیش می‌رویم و حق انتخاب همواره با شماست.</p>#}
+{#      </details>#}
+{#    </div>#}
+{#  </section>#}
+{##}
+{##}
+{##}
+{#  <section id="contact" class="py-20">#}
+{#    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">#}
+{#      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 bg-white/70 dark:bg-slate-900/50 backdrop-blur grid lg:grid-cols-2 gap-10 items-center">#}
+{#        <div class="space-y-5">#}
+{#          <h2 class="text-3xl font-extrabold">گفت‌وگو را همین امروز شروع کنیم</h2>#}
+{#          <p class="text-slate-600 dark:text-slate-300">برای رزرو زمان، از یکی از مسیرهای زیر استفاده کنید. هیچ فرمی در کار نیست؛ مستقیم ارتباط می‌گیریم.</p>#}
+{#<!--          <ul class="space-y-3 text-sm">-->#}
+{#<!--            <li class="flex items-center gap-3">-->#}
+{#<!--              <span class="size-9 rounded-xl bg-primary-100 text-primary-700 grid place-items-center dark:bg-primary-900/30 dark:text-primary-300">📞</span>-->#}
+{#<!--              <a href="tel:+989121234567" class="hover:underline">+98 912 123 4567</a>-->#}
+{#<!--            </li>-->#}
+{#<!--            <li class="flex items-center gap-3">-->#}
+{#<!--              <span class="size-9 rounded-xl bg-primary-100 text-primary-700 grid place-items-center dark:bg-primary-900/30 dark:text-primary-300">💬</span>-->#}
+{#<!--              <a href="https://wa.me/989121234567" class="hover:underline">برای پیام در واتساپ کلیک کنید</a>-->#}
+{#<!--            </li>-->#}
+{#<!--            <li class="flex items-center gap-3">-->#}
+{#<!--              <span class="size-9 rounded-xl bg-primary-100 text-primary-700 grid place-items-center dark:bg-primary-900/30 dark:text-primary-300">✉️</span>-->#}
+{#<!--              <a href="mailto:hello@nazaninrad.clinic" class="hover:underline">برای پیام به تلگرام کلیک کنید</a>-->#}
+{#<!--            </li>-->#}
+{#<!--          </ul>-->#}
+{#          <div class="mt-6 space-y-4  p-6 rounded-xl">#}
+{#            <div><span class="font-semibold">📍 آدرس:</span> تهران، خیابان نمونه، پلاک ۱۲۳</div>#}
+{#            <div><span class="font-semibold" >📞 تلفن:</span >  <span dir="ltr">+98 21 1234 5678</span></div>#}
+{#            <div><a href="https://t.me/eweb_company"><span class="font-semibold">📧 تلگرام:</span> برای پیام در تلگرام اینجا کلیک کنید</a></div>#}
+{#            <div><a href="https://wa.me/989108066804"><span class="font-semibold">💬 واتساپ:</span> برای پیام در واتساپ اینجا کلیک کنید</a></div>#}
+{#            <div><span class="font-semibold">🕒 ساعات کاری:</span> شنبه تا پنجشنبه، ۹ صبح تا ۶ عصر</div>#}
+{#          </div>#}
+{##}
+{#        </div>#}
+{#        <div class="relative">#}
+{#          <div class="aspect-video rounded-3xl overflow-hidden shadow-2xl">#}
+{#             <iframe title="موقعیت کلینیک" src="https://www.google.com/maps?q=Tehran&output=embed" class="h-72 w-full"></iframe>-->#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+{#  </section>#}
+{#  #}
+{##}
+{#  <!-- Footer -->#}
+{#  <footer class="container mt-10 mb-10">#}
+{#    <div class="rounded-3xl border border-slate-200 bg-white/70 p-6 text-center text-sm text-slate-500 shadow-soft dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">#}
+{#      <p>تمامی حقوق این وبسایت دمو متعلق به eweb company هست</p>#}
+{#      <div class="mt-2 font-bold">ساخته شده توسط Eweb Company</div>#}
+{#    </div>#}
+{#  </footer>#}
+{##}
+{#  <script>#}
+{#    // Dark Mode with localStorage#}
+{#    const root = document.documentElement;#}
+{#    const themeToggle = document.getElementById('themeToggle');#}
+{#    const iconSun = document.getElementById('iconSun');#}
+{#    const iconMoon = document.getElementById('iconMoon');#}
+{#    const storedTheme = localStorage.getItem('theme');#}
+{##}
+{#    const setThemeUI = (dark) => {#}
+{#      iconSun.classList.toggle('hidden', !dark);#}
+{#      iconMoon.classList.toggle('hidden', dark);#}
+{#    };#}
+{##}
+{#    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;#}
+{#    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {#}
+{#      root.classList.add('dark'); setThemeUI(true);#}
+{#    } else { root.classList.remove('dark'); setThemeUI(false); }#}
+{##}
+{#    themeToggle.addEventListener('click', () => {#}
+{#      const willDark = !root.classList.contains('dark');#}
+{#      root.classList.toggle('dark', willDark);#}
+{#      localStorage.setItem('theme', willDark ? 'dark' : 'light');#}
+{#      setThemeUI(willDark);#}
+{#    });#}
+{##}
+{#    // Mobile menu#}
+{#    const menuBtn = document.getElementById('menuBtn');#}
+{#    const mobileMenu = document.getElementById('mobileMenu');#}
+{#    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));#}
+{##}
+{#    // Intersection animations (fade-up)#}
+{#    const io = new IntersectionObserver((entries) => {#}
+{#      entries.forEach(e => {#}
+{#        if (e.isIntersecting) {#}
+{#          e.target.classList.add('in-view');#}
+{#          io.unobserve(e.target);#}
+{#        }#}
+{#      });#}
+{#    }, { threshold: 0.15 });#}
+{##}
+{#    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));#}
+{##}
+{#    // Year#}
+{#    document.getElementById('year').textContent = new Date().getFullYear();#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}

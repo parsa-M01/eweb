@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کالکشن — فروشگاه کفش لوکس</title>
+  <meta name="description" content="صفحه اول شیک فروشگاه کفش با TailwindCSS و جاوااسکریپت. بدون هیچ فرم. تمرکز بر تجربه‌ای لوکس و چشم‌نواز." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          container: { center: true, padding: '1rem' },
+          colors: {
+            brand: {
+              50: '#f5f7ff',
+              100: '#e9edff',
+              200: '#cdd6ff',
+              300: '#aab8ff',
+              400: '#7b8cff',
+              500: '#4c60ff',
+              600: '#2f43e5',
+              700: '#2335b3',
+              800: '#1b2988',
+              900: '#131d5e',
+            },
+            inkwell: '#0f1220',
+            ivory: '#faf7f2'
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(15,18,32,0.08)',
+            glow: '0 10px 40px rgba(76,96,255,0.25)'
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial']
+          },
+          animation: {
+            float: 'float 8s ease-in-out infinite',
+            marquee: 'marquee 30s linear infinite',
+            fadeUp: 'fadeUp .8s ease both'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' }
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            fadeUp: {
+              '0%': { opacity: 0, transform: 'translateY(20px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            }
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .mask-gradient { mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent); }
+    .glass { backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.2)); }
+    .glass-dark { backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(20,20,30,.7), rgba(20,20,30,.2)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-ivory text-inkwell dark:bg-inkwell dark:text-white font-sans">
+
+  <!-- Top Bar -->
+  <div class="relative z-40">
+    <div class="w-full bg-gradient-to-l from-brand-500 to-brand-700 text-white text-sm">
+      <div class="container flex items-center justify-between py-2">
+        <p class="opacity-90">ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان</p>
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">حالت تیره/روشن</button>
+          <a href="#contact" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30">
+    <div class="container">
+      <nav class="glass dark:glass-dark shadow-soft rounded-2xl mt-4 px-4 md:px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <a href="#" class="flex items-center gap-2 group">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-400 grid place-items-center shadow-glow">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white">
+                  <path d="M3 12c0-2.8 2.2-5 5-5h4a5 5 0 015 5v8H8a5 5 0 01-5-5v-3z"/>
+                </svg>
+              </span>
+              <span class="text-xl font-extrabold tracking-tight">کالِکشن</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-2 ml-2">
+              <div class="group relative">
+                <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">مردانه</button>
+                <div class="absolute right-0 mt-2 hidden group-hover:block">
+                  <div class="glass dark:glass-dark rounded-2xl p-6 shadow-soft w-[600px] grid grid-cols-3 gap-6">
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="sneakers"/>
+                      <p class="mt-2 font-semibold">اسنیکرز</p>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1200&auto=format&fit=crop" alt="boots"/>
+                      <p class="mt-2 font-semibold">بوت</p>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1596461404969-9ae70d7e05f3?q=80&w=1200&auto=format&fit=crop" alt="loafers"/>
+                      <p class="mt-2 font-semibold">لوفر</p>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">زنانه</button>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">کودک</button>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">جدیدترین‌ها</button>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">پرفروش‌ها</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="#favorites" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="علاقه‌مندی‌ها">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M12.1 21.35l-1.1-1.02C5.14 15.24 2 12.36 2 8.99 2 6.42 4.42 4 7 4c1.74 0 3.41.81 4.5 2.09C12.59 4.81 14.26 4 16 4c2.58 0 5 2.42 5 4.99 0 3.37-3.14 6.25-8.9 11.34l-1 .92z"/>
+              </svg>
+            </a>
+            <button id="openCart" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="سبد خرید">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.44C7.89 16.37 8 16.68 8 17a2 2 0 002 2h9v-2h-9l1.1-2h6.45c.75 0 1.41-.42 1.75-1.09L21 8H6.21l-.94-2z"/>
+              </svg>
+            </button>
+            <button id="menuToggle" class="lg:hidden p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="باز کردن منو">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden pt-3">
+          <div class="grid gap-2">
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5" href="#">مردانه</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">زنانه</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">کودک</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">جدیدترین‌ها</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">پرفروش‌ها</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative mt-6">
+    <div class="container">
+      <div class="relative overflow-hidden rounded-3xl shadow-soft">
+        <img src="jojoq_blur.png" alt="hero" class="w-full h-[60vh] md:h-[70vh] object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-inkwell/80 via-inkwell/30 to-transparent"></div>
+        <div class="absolute inset-0 p-6 md:p-12 flex flex-col justify-end">
+          <div class="max-w-2xl text-white animate-fadeUp">
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">کالکشن نو — از خیابان تا استیج</h1>
+            <p class="mt-4 opacity-90">ترکیب فناوری، چرم پریمیوم و طراحی مینیمال برای استایل‌هایی که به چشم می‌آیند. قدم‌هایت را جدی‌تر بردار.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#new" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-inkwell hover:bg-gray-100 transition shadow-soft">
+                دیدن جدیدترین طرح ها
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 5l7 7-7 7v-4H4v-6h9V5z"/></svg>
+              </a>
+              <a href="#lookbook" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 text-white hover:bg-white/20 transition">
+                بازدید
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Badges -->
+  <section class="mt-12">
+    <div class="container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass dark:glass-dark rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white grid place-items-center shadow-glow animate-float">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12l18-9-9 18-2-7z"/></svg>
+        </div>
+        <div>
+          <p class="font-bold">ارسال سریع</p>
+          <p class="text-sm opacity-70">سراسر کشور، ۲۴ تا ۷۲ ساعت</p>
+        </div>
+      </div>
+      <div class="glass dark:glass-dark rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white grid place-items-center shadow-glow animate-float" style="animation-delay:.2s">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3 7h7l-5.5 4.5L19 21l-7-4.5L5 21l2.5-8.5L2 8h7z"/></svg>
+        </div>
+        <div>
+          <p class="font-bold">اصل و اورجینال</p>
+          <p class="text-sm opacity-70">تضمین اصالت کالا</p>
+        </div>
+      </div>
+      <div class="glass dark:glass-dark rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white grid place-items-center shadow-glow animate-float" style="animation-delay:.4s">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7v4l-2 3h18l-2-3V9a7 7 0 00-7-7z"/></svg>
+        </div>
+        <div>
+          <p class="font-bold">پشتیبانی ویژه</p>
+          <p class="text-sm opacity-70">۷ روز هفته از ۹ تا ۲۱</p>
+        </div>
+      </div>
+      <div class="glass dark:glass-dark rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white grid place-items-center shadow-glow animate-float" style="animation-delay:.6s">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 10-10 0v2H5v12h14V9h-2zm-8 0V7a3 3 0 016 0v2H9z"/></svg>
+        </div>
+        <div>
+          <p class="font-bold">پرداخت امن</p>
+          <p class="text-sm opacity-70">درگاه‌های معتبر</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section id="new" class="mt-14">
+    <div class="container">
+      <div class="flex items-end justify-between mb-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold">جدیدترین‌ها</h2>
+          <p class="opacity-70">انتخاب‌های کیوریت شده برای پاییز ۲۰۲۵</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition" id="prevNew">دیدن بقیه کفش ها ...</button>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden">
+        <div id="newTrack" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 transition-transform">
+          <!-- Product Card 1 -->
+          <article class="group rounded-3xl overflow-hidden bg-white dark:bg-inkwell shadow-soft hover:shadow-glow transition relative">
+            <div class="relative">
+              <img class="w-full h-64 object-cover" src="1.png" alt="shoe-1"/>
+              <span class="absolute top-3 left-3 bg-brand-600 text-white text-xs px-2 py-1 rounded-full">جدید</span>
+              <button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-inkwell/80 rounded-full hover:scale-105 transition" aria-label="افزودن به علاقه‌مندی">
+                ❤️
+              </button>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold">Runner V.2 Ultra</h3>
+                <span class="text-brand-700 font-extrabold">۳٬۴۹۰٬۰۰۰</span>
+              </div>
+              <p class="text-sm opacity-70 mt-2">مشکی — فوم واکنش‌گرا</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex -space-x-2 rtl:space-x-reverse">
+                  <span class="w-6 h-6 rounded-full bg-black border border-white"></span>
+                  <span class="w-6 h-6 rounded-full bg-gray-600 border border-white"></span>
+                  <span class="w-6 h-6 rounded-full bg-slate-400 border border-white"></span>
+                </div>
+                <a href="#" class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition">مشاهده</a>
+              </div>
+            </div>
+          </article>
+          <!-- Product Card 2 -->
+          <article class="group rounded-3xl overflow-hidden bg-white dark:bg-inkwell shadow-soft hover:shadow-glow transition relative">
+            <div class="relative">
+              <img class="w-full h-64 object-cover" src="2-back.png" alt="shoe-2"/>
+              <button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-inkwell/80 rounded-full hover:scale-105 transition" aria-label="افزودن به علاقه‌مندی">❤️</button>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold">City Glide PRO</h3>
+                <span class="text-brand-700 font-extrabold">۲٬۹۹۰٬۰۰۰</span>
+              </div>
+              <p class="text-sm opacity-70 mt-2">سفید — تهویه هوشمند</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex -space-x-2 rtl:space-x-reverse">
+                  <span class="w-6 h-6 rounded-full bg-white border"></span>
+                  <span class="w-6 h-6 rounded-full bg-red-600 border"></span>
+                  <span class="w-6 h-6 rounded-full bg-blue-600 border"></span>
+                </div>
+                <a href="#" class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition">مشاهده</a>
+              </div>
+            </div>
+          </article>
+          <!-- Product Card 3 -->
+          <article class="group rounded-3xl overflow-hidden bg-white dark:bg-inkwell shadow-soft hover:shadow-glow transition relative">
+            <div class="relative">
+              <img class="w-full h-64 object-cover" src="5.png" alt="shoe-3"/>
+              <span class="absolute top-3 left-3 bg-black/80 text-white text-xs px-2 py-1 rounded-full">پرفروش</span>
+              <button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-inkwell/80 rounded-full hover:scale-105 transition" aria-label="افزودن به علاقه‌مندی">❤️</button>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold">Leather Muse 90</h3>
+                <span class="text-brand-700 font-extrabold">۴٬۵۹۰٬۰۰۰</span>
+              </div>
+              <p class="text-sm opacity-70 mt-2">چرم طبیعی — دست‌دوز</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex -space-x-2 rtl:space-x-reverse">
+                  <span class="w-6 h-6 rounded-full bg-amber-900 border border-white"></span>
+                  <span class="w-6 h-6 rounded-full bg-amber-700 border border-white"></span>
+                  <span class="w-6 h-6 rounded-full bg-amber-500 border border-white"></span>
+                </div>
+                <a href="#" class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition">مشاهده</a>
+              </div>
+            </div>
+          </article>
+          <!-- Product Card 4 -->
+          <article class="group rounded-3xl overflow-hidden bg-white dark:bg-inkwell shadow-soft hover:shadow-glow transition relative">
+            <div class="relative">
+              <img class="w-full h-64 object-cover" src="2-front.png" alt="shoe-4"/>
+              <button class="absolute top-3 right-3 p-2 bg-white/80 dark:bg-inkwell/80 rounded-full hover:scale-105 transition" aria-label="افزودن به علاقه‌مندی">❤️</button>
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold">Trail Edge GTX</h3>
+                <span class="text-brand-700 font-extrabold">۳٬۹۹۰٬۰۰۰</span>
+              </div>
+              <p class="text-sm opacity-70 mt-2">مقاوم — مناسب طبیعت‌گردی</p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="flex -space-x-2 rtl:space-x-reverse">
+                  <span class="w-6 h-6 rounded-full bg-green-700 border"></span>
+                  <span class="w-6 h-6 rounded-full bg-emerald-500 border"></span>
+                  <span class="w-6 h-6 rounded-full bg-neutral-800 border"></span>
+                </div>
+                <a href="#" class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition">مشاهده</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook Section -->
+  <section id="lookbook" class="mt-16">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-5">
+        <div class="md:col-span-3 relative rounded-3xl overflow-hidden shadow-soft">
+          <img class="w-full h-full object-cover md:h-[480px]" src="2-pose2.png" alt="look-1"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-inkwell/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 p-6 text-white">
+            <h3 class="text-2xl font-extrabold">مینیمالیسم شهری</h3>
+            <p class="opacity-80">کپسول کالکشن با دوخت تمیز و رنگ‌های خنثی</p>
+          </div>
+        </div>
+        <div class="md:col-span-2 grid gap-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-soft">
+            <img class="w-full h-56 object-cover" src="3-pose1.png" alt="look-2"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-inkwell/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-4 text-white">
+              <h3 class="font-bold">لوفرهای کلاسیک</h3>
+            </div>
+          </div>
+          <div class="relative rounded-3xl overflow-hidden shadow-soft">
+            <img class="w-full h-56 object-cover" src="5-pose1.png" alt="look-3"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-inkwell/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-4 text-white">
+              <h3 class="font-bold">کفش‌های رانینگ تکنیکال</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Testimonials -->
+<section class="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 py-16 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto">
+    <!-- Title -->
+    <div class="text-center mb-14">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100">
+        نظرات مشتریان
+      </h2>
+      <p class="mt-3 text-gray-500 dark:text-gray-400 text-lg">
+        ببین مشتری‌ها درباره کفش‌های ما چی میگن ✨
+      </p>
+    </div>
+
+    <!-- Reviews -->
+    <div class="grid gap-8 md:grid-cols-3">
+      <!-- Card 1 -->
+      <div class="bg-white dark:bg-gray-900 shadow-xl rounded-2xl p-6 hover:-translate-y-2 transition-transform duration-300">
+        <div class="flex items-center mb-4">
+          <img class="w-14 h-14 rounded-full border-2 border-indigo-500" src="https://i.pravatar.cc/100?img=5" alt="user1">
+          <div class="mr-3">
+            <h4 class="font-semibold text-gray-800 dark:text-gray-100">مریم حسینی</h4>
+            <p class="text-sm text-gray-500">خریدار لباس نمکیه</p>
+          </div>
+        </div>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          کیفیت لباس ها عالیه 👌 من برای باشگاه خریدم و واقعا راحت و سبک هستن.
+        </p>
+        <div class="flex mt-4 text-yellow-400">
+          ⭐⭐⭐⭐⭐
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white dark:bg-gray-900 shadow-xl rounded-2xl p-6 hover:-translate-y-2 transition-transform duration-300">
+        <div class="flex items-center mb-4">
+          <img class="w-14 h-14 rounded-full border-2 border-indigo-500" src="https://i.pravatar.cc/100?img=12" alt="user2">
+          <div class="mr-3">
+            <h4 class="font-semibold text-gray-800 dark:text-gray-100">احمد محمدی</h4>
+            <p class="text-sm text-gray-500">خریدار لباس جوجو</p>
+          </div>
+        </div>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          طراحی لباس ها خیلی شیکه، همه تعریف کردن 😍.
+        </p>
+        <div class="flex mt-4 text-yellow-400">
+          ⭐⭐⭐⭐⭐
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white dark:bg-gray-900 shadow-xl rounded-2xl p-6 hover:-translate-y-2 transition-transform duration-300">
+        <div class="flex items-center mb-4">
+          <img class="w-14 h-14 rounded-full border-2 border-indigo-500" src="https://i.pravatar.cc/100?img=20" alt="user3">
+          <div class="mr-3">
+            <h4 class="font-semibold text-gray-800 dark:text-gray-100">الهام رضایی</h4>
+            <p class="text-sm text-gray-500">خریدار لباس دگم نباش</p>
+          </div>
+        </div>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+          ارسال سریع بود 🚀 بسته‌بندی هم عالی. حتما دوباره خرید می‌کنم.
+        </p>
+        <div class="flex mt-4 text-yellow-400">
+          ⭐⭐⭐⭐⭐
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Story / Banner CTA (no forms) -->
+  <section class="mt-16">
+    <div class="container">
+      <div class="relative overflow-hidden rounded-3xl shadow-soft">
+        <img class="w-full h-80 object-cover" src="JoJo1_blur.png" alt="story"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-inkwell/80 via-inkwell/40 to-transparent"></div>
+        <div class="absolute inset-0 p-8 md:p-12 flex flex-col justify-center text-white max-w-xl">
+          <h3 class="text-2xl md:text-3xl font-extrabold">داستان ما</h3>
+          <p class="mt-3 opacity-90">از کارگاه‌های کوچک تا فروشگاه‌های پرنور. ما بهترین لباس ها رو برای شما می اوریم</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#about" class="px-5 py-3 rounded-2xl bg-white text-inkwell hover:bg-gray-100 transition">بیشتر بدانید</a>
+            <a href="#stores" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 transition">نمایندگی‌ها</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (accordion buttons only) -->
+  <section class="mt-16">
+    <div class="container">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold">سوالات رایج</h2>
+          <p class="opacity-70 mt-2">همه چیز درباره سایز، ارسال و مرجوعی</p>
+          <div class="mt-6 space-y-4">
+            <div class="rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden">
+              <button class="faq-btn w-full text-right px-5 py-4 flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/5">
+                <span class="font-bold">چطور سایز مناسب خودم را انتخاب کنم؟</span>
+                <span>＋</span>
+              </button>
+              <div class="faq-panel hidden px-5 pb-5 opacity-80">راهنمای سایزبندی در صفحه هر محصول قرار دارد و می‌توانید از جدول ابعادی استفاده کنید.</div>
+            </div>
+            <div class="rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden">
+              <button class="faq-btn w-full text-right px-5 py-4 flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/5">
+                <span class="font-bold">زمان ارسال سفارش چقدر است؟</span>
+                <span>＋</span>
+              </button>
+              <div class="faq-panel hidden px-5 pb-5 opacity-80">برای تهران ۲۴ تا ۴۸ ساعت و برای سایر شهرها ۲۴ تا ۷۲ ساعت کاری.</div>
+            </div>
+            <div class="rounded-2xl border border-black/10 dark:border-white/10 overflow-hidden">
+              <button class="faq-btn w-full text-right px-5 py-4 flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/5">
+                <span class="font-bold">شرایط مرجوعی چیست؟</span>
+                <span>＋</span>
+              </button>
+              <div class="faq-panel hidden px-5 pb-5 opacity-80">تا ۷ روز پس از دریافت در صورت استفاده‌نشدن و سالم‌بودن محصول، امکان مرجوعی وجود دارد.</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 self-start">
+          <div class="rounded-3xl overflow-hidden shadow-soft">
+            <img class="w-full h-48 object-cover" src="جوجو%20copy.png" alt="faq-img-1"/>
+          </div>
+          <div class="rounded-3xl overflow-hidden shadow-soft">
+            <img class="w-full h-48 object-cover" src="JoJo1.png" alt="faq-img-2"/>
+          </div>
+          <div class="rounded-3xl overflow-hidden shadow-soft md:col-span-2">
+            <img class="w-full h-56 object-cover" src="jojoq.png" alt="faq-img-3"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+
+
+
+
+
+
+
+
+
+  <!-- Footer -->
+  <footer class="mt-20">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-400 grid place-items-center shadow-glow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white"><path d="M3 12c0-2.8 2.2-5 5-5h4a5 5 0 015 5v8H8a5 5 0 01-5-5v-3z"/></svg>
+            </span>
+            <span class="text-xl font-extrabold tracking-tight">کالِکشن</span>
+          </div>
+          <p class="mt-4 opacity-80">کفش‌هایی برای حرکت؛ طراحی شده برای ماندگاری.</p>
+          <div class="flex items-center gap-3 mt-4">
+            <a class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20" href="#" aria-label="instagram">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6-1a1 1 0 110 2 1 1 0 010-2z"/></svg>
+            </a>
+            <a class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20" href="#" aria-label="x">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.5 9.5L3 21h3l6-7.6L18 21h3l-7.6-9.5L21 3h-3l-6 7.6L6 3H3z"/></svg>
+            </a>
+            <a class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20" href="#" aria-label="youtube">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23 8s-.2-1.4-.8-2c-.7-.8-1.6-.8-2-.9C17.9 4.7 12 4.7 12 4.7h0s-5.9 0-8.2.4c-.4 0-1.3.1-2 .9C1.2 6.6 1 8 1 8s-.2 1.6-.2 3.1v1.8C.8 14.4 1 16 1 16s.2 1.4.8 2c.7.8 1.6.8 2 .9 1.5.2 8.2.4 8.2.4s5.9 0 8.2-.4c.4-.1 1.3-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.1v-1.8C23.2 9.6 23 8 23 8zM9.7 14.3V8.7l6 2.8-6 2.8z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-extrabold mb-3">دسته‌بندی‌ها</h4>
+          <ul class="space-y-2 opacity-80">
+            <li><a class="hover:opacity-100" href="#">اسنیکرز</a></li>
+            <li><a class="hover:opacity-100" href="#">بوت و نیم‌بوت</a></li>
+            <li><a class="hover:opacity-100" href="#">لوفر</a></li>
+            <li><a class="hover:opacity-100" href="#">رسمی</a></li>
+            <li><a class="hover:opacity-100" href="#">ورزشی</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold mb-3">راهنما</h4>
+          <ul class="space-y-2 opacity-80">
+            <li><a class="hover:opacity-100" href="#">راهنمای نگهداری</a></li>
+            <li><a class="hover:opacity-100" href="#">سوالات متداول</a></li>
+            <li><a class="hover:opacity-100" href="#">شرایط و قوانین</a></li>
+            <li><a class="hover:opacity-100" href="#">حریم خصوصی</a></li>
+          </ul>
+        </div>
+        <div id="contact">
+          <h4 class="font-extrabold mb-3">تماس</h4>
+          <ul class="space-y-2 opacity-80">
+            <li class="flex items-center gap-2"><span>📞</span> ۰۲۱-۱۲۳۴۵۶۷۸</li>
+            <li class="flex items-center gap-2"><span>📍</span> تهران، خیابان مثال، پلاک ۱۲</li>
+            <li class="flex items-center gap-2"><span>🕒</span> همه‌روزه ۹ تا ۲۱</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-black/10 dark:border-white/10 mt-10 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <p class="opacity-70">© ۲۰۲۵ کالکشن. تمامی حقوق محفوظ است.</p>
+        <div class="flex items-center gap-3 opacity-70">
+          <span class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10">ISO 9001</span>
+          <span class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10">LeatherCare+</span>
+          <span class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10">SecurePay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer (no forms) -->
+  <aside id="cartDrawer" class="fixed top-0 left-0 w-full h-full bg-black/40 backdrop-blur hidden z-40">
+    <div class="absolute right-0 top-0 h-full w-[90%] sm:w-[420px] bg-white dark:bg-inkwell shadow-soft p-6 overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold">سبد خرید</h3>
+        <button id="closeCart" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10">✕</button>
+      </div>
+      <div class="mt-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <img class="w-20 h-20 rounded-2xl object-cover" src="1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="cart-1"/>
+          <div class="flex-1">
+            <p class="font-bold">Runner V.2 Ultra</p>
+            <p class="text-sm opacity-70">مشکی — ۴۲</p>
+          </div>
+          <div class="text-brand-700 font-extrabold">۳٬۴۹۰٬۰۰۰</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <img class="w-20 h-20 rounded-2xl object-cover" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="cart-2"/>
+          <div class="flex-1">
+            <p class="font-bold">City Glide PRO</p>
+            <p class="text-sm opacity-70">سفید — ۴۰</p>
+          </div>
+          <div class="text-brand-700 font-extrabold">۲٬۹۹۰٬۰۰۰</div>
+        </div>
+      </div>
+      <div class="mt-6 p-4 rounded-2xl bg-black/5 dark:bg-white/5">
+        <div class="flex items-center justify-between">
+          <span class="opacity-70">جمع جزء</span>
+          <span class="font-extrabold">۶٬۴۸۰٬۰۰۰</span>
+        </div>
+        <div class="flex items-center justify-between mt-2">
+          <span class="opacity-70">هزینه ارسال</span>
+          <span class="font-extrabold">رایگان</span>
+        </div>
+        <div class="flex items-center justify-between mt-2 text-lg">
+          <span class="font-extrabold">مبلغ کل</span>
+          <span class="font-extrabold text-brand-700">۶٬۴۸۰٬۰۰۰</span>
+        </div>
+        <div class="mt-4 grid gap-2">
+          <a href="#" class="px-5 py-3 rounded-2xl bg-brand-600 text-white hover:bg-brand-700 text-center">ادامه خرید</a>
+          <a href="#" class="px-5 py-3 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-center">مشاهده سبد</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+
+
+
+
+
+
+
+
+  <!-- Scripts -->
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Simple carousel for New Arrivals (grid shift on small screens)
+    const newTrack = document.getElementById('newTrack');
+    let newIndex = 0;
+    document.getElementById('prevNew').addEventListener('click', () => shiftNew(-1));
+    document.getElementById('nextNew').addEventListener('click', () => shiftNew(1));
+    function shiftNew(dir){
+      const cols = window.innerWidth >= 1024 ? 4 : window.innerWidth >= 768 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+      const maxIndex = Math.max(0, newTrack.children.length - cols);
+      newIndex = Math.min(maxIndex, Math.max(0, newIndex + dir));
+      newTrack.style.transform = `translateX(${-newIndex * (newTrack.children[0].getBoundingClientRect().width + 20)}px)`;
+    }
+    window.addEventListener('resize', () => shiftNew(0));
+
+    // Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active','bg-black/5','dark:bg-white/10'));
+      tabButtons.forEach(b => b.classList.add('hover:bg-black/5','dark:hover:bg-white/10'));
+      btn.classList.add('active','bg-black/5','dark:bg-white/10');
+      tabPanels.forEach(p => p.classList.add('hidden'));
+      const target = document.querySelector(btn.dataset.target);
+      target.classList.remove('hidden');
+    }));
+
+    // Testimonials slider
+    const tTrack = document.getElementById('tTrack');
+    let tIndex = 0;
+    function shiftT(dir){
+      const card = tTrack.children[0];
+      const w = card.getBoundingClientRect().width + 20; // gap
+      const max = tTrack.children.length - 1;
+      tIndex = Math.min(max, Math.max(0, tIndex + dir));
+      tTrack.style.transform = `translateX(${-tIndex * w}px)`;
+    }
+    document.getElementById('prevT').addEventListener('click', () => shiftT(-1));
+    document.getElementById('nextT').addEventListener('click', () => shiftT(1));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const expanded = !panel.classList.contains('hidden');
+        document.querySelectorAll('.faq-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.faq-btn span:last-child').forEach(s => s.textContent = '＋');
+        if (!expanded) {
+          panel.classList.remove('hidden');
+          btn.querySelector('span:last-child').textContent = '－';
+        }
+      })
+    });
+
+    // Cart Drawer
+    const cartDrawer = document.getElementById('cartDrawer');
+    document.getElementById('openCart').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+    document.getElementById('closeCart').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+    cartDrawer.addEventListener('click', (e) => { if (e.target === cartDrawer) cartDrawer.classList.add('hidden'); });
+  </script>
+</body>
+</html>

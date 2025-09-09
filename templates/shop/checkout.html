@@ -1,0 +1,488 @@
+{% load cart_extras %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کالکشن — فروشگاه کفش لوکس</title>
+  <meta name="description" content="صفحه اول شیک فروشگاه کفش با TailwindCSS و جاوااسکریپت. بدون هیچ فرم. تمرکز بر تجربه‌ای لوکس و چشم‌نواز." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          container: { center: true, padding: '1rem' },
+          colors: {
+            brand: {
+              50: '#f5f7ff',
+              100: '#e9edff',
+              200: '#cdd6ff',
+              300: '#aab8ff',
+              400: '#7b8cff',
+              500: '#4c60ff',
+              600: '#2f43e5',
+              700: '#2335b3',
+              800: '#1b2988',
+              900: '#131d5e',
+            },
+            inkwell: '#0f1220',
+            ivory: '#faf7f2'
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(15,18,32,0.08)',
+            glow: '0 10px 40px rgba(76,96,255,0.25)'
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial']
+          },
+          animation: {
+            float: 'float 8s ease-in-out infinite',
+            marquee: 'marquee 30s linear infinite',
+            fadeUp: 'fadeUp .8s ease both'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' }
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            fadeUp: {
+              '0%': { opacity: 0, transform: 'translateY(20px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            }
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .mask-gradient { mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent); }
+    .glass { backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.2)); }
+    .glass-dark { backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(20,20,30,.7), rgba(20,20,30,.2)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-inkwell dark:bg-inkwell dark:text-white font-sans">
+
+  <!-- Top Bar -->
+  <div class="relative z-40">
+    <div class="w-full bg-gradient-to-l from-brand-500 to-brand-700 text-white text-sm">
+      <div class="container flex items-center justify-between py-2">
+        <p class="opacity-90">به وبسایت خوش امدید</p>
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">حالت تیره/روشن</button>
+          <a href="#contact" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30">
+    <div class="container">
+      <nav class="glass dark:glass-dark shadow-soft rounded-2xl mt-4 px-4 md:px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <a href="#" class="flex items-center gap-2 group">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-400 grid place-items-center shadow-glow">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white">
+                  <path d="M3 12c0-2.8 2.2-5 5-5h4a5 5 0 015 5v8H8a5 5 0 01-5-5v-3z"/>
+                </svg>
+              </span>
+              <span class="text-xl font-extrabold tracking-tight">کالِکشن</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-2 ml-2">
+              <div class="group relative">
+                <div class="absolute right-0 mt-2 hidden group-hover:block">
+                  <div class="glass dark:glass-dark rounded-2xl p-6 shadow-soft w-[600px] grid grid-cols-3 gap-6">
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="sneakers"/>
+                      <p class="mt-2 font-semibold">اسنیکرز</p>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1200&auto=format&fit=crop" alt="boots"/>
+                      <p class="mt-2 font-semibold">بوت</p>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1596461404969-9ae70d7e05f3?q=80&w=1200&auto=format&fit=crop" alt="loafers"/>
+                      <p class="mt-2 font-semibold">لوفر</p>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">تمام محصولات</button>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">پرفروش‌ها</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="{% url 'checkout' %}" id="openCart" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="سبد خرید">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.44C7.89 16.37 8 16.68 8 17a2 2 0 002 2h9v-2h-9l1.1-2h6.45c.75 0 1.41-.42 1.75-1.09L21 8H6.21l-.94-2z"/>
+              </svg>
+            </a>
+            <button id="menuToggle" class="lg:hidden p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="باز کردن منو">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden pt-3">
+          <div class="grid gap-2">
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5" href="#">مردانه</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">زنانه</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">کودک</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">جدیدترین‌ها</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">پرفروش‌ها</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  
+
+  
+  <h1 class="text-3xl font-extrabold mb-8 text-center" style="margin-top: 50px">تکمیل خرید</h1>
+
+<div class="space-y-8 max-w-3xl mx-auto">
+
+  <!-- Cart Items -->
+  <div class="space-y-4">
+    {% for key, item in cart.items %}
+      <div class="flex items-center gap-4 p-4 bg-white dark:bg-inkwell rounded-2xl shadow-soft">
+        <img src="{{ item.image }}" alt="{{ item.title }}" class="w-20 h-20 rounded-xl object-cover">
+        <div class="flex-1">
+          <h3 class="font-bold text-lg">{{ item.title }}</h3>
+          <p class="text-sm opacity-70">رنگ: {{ item.color }} | سایز: {{ item.size }}</p>
+          <p class="mt-1 text-brand-600 font-semibold">
+            {{ item.price }} × {{ item.quantity }} = 
+            <span class="font-bold">{{ item.price|multiply:item.quantity }}</span>
+          </p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Order Summary -->
+  <div class="p-6 bg-white dark:bg-inkwell rounded-2xl shadow-soft">
+    <h2 class="font-bold text-xl mb-4">خلاصه سفارش</h2>
+    <div class="flex justify-between py-2">
+      <span>جمع کل</span>
+      <span>{{ total }}</span>
+    </div>
+    <div class="flex justify-between py-2 border-t">
+      <span class="font-bold text-lg">مبلغ نهایی (ارسال رایگان)</span>
+      <span class="text-brand-600 font-extrabold text-xl">{{ total }}</span>
+    </div>
+  </div>
+
+  <!-- Checkout Form -->
+  <form method="post" class="p-6 bg-white dark:bg-inkwell rounded-2xl shadow-soft space-y-4">
+    {% csrf_token %}
+    <div>
+      <label class="block mb-1 font-semibold">نام و نام خانوادگی</label>
+      <input type="text" name="name" class="border rounded-xl p-3 w-full focus:ring-2 focus:ring-brand-500" required>
+    </div>
+    <div>
+      <label class="block mb-1 font-semibold">ایمیل</label>
+      <input type="email" name="email" class="border rounded-xl p-3 w-full focus:ring-2 focus:ring-brand-500" required>
+    </div>
+    <div>
+      <label class="block mb-1 font-semibold">آدرس</label>
+      <textarea name="address" class="border rounded-xl p-3 w-full focus:ring-2 focus:ring-brand-500" required></textarea>
+    </div>
+    <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-glow transition">
+      ثبت سفارش
+    </button>
+  </form>
+
+</div>
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+{#  #}
+{#  <h1 class="text-3xl font-extrabold mb-8" style="margin-top: 50px">تکمیل خرید</h1>#}
+{##}
+{#<div class="grid lg:grid-cols-3 gap-8">#}
+{#  <!-- Cart Items -->#}
+{#  <div class="lg:col-span-2 space-y-4">#}
+{#    {% for key, item in cart.items %}#}
+{#      <div class="flex items-center gap-4 p-4 bg-white dark:bg-inkwell rounded-2xl shadow-soft">#}
+{#        <img src="{{ item.image }}" alt="{{ item.title }}" class="w-20 h-20 rounded-xl object-cover">#}
+{#        <div class="flex-1">#}
+{#          <h3 class="font-bold text-lg">{{ item.title }}</h3>#}
+{#          <p class="text-sm opacity-70">رنگ: {{ item.color }} | سایز: {{ item.size }}</p>#}
+{#          <p class="mt-1 text-brand-600 font-semibold">#}
+{#            {{ item.price }} × {{ item.quantity }} = #}
+{#            <span class="font-bold">{{ item.price|multiply:item.quantity }}</span>#}
+{#          </p>#}
+{#        </div>#}
+{#      </div>#}
+{#    {% endfor %}#}
+{#  </div>#}
+{##}
+{#  <!-- Order Summary -->#}
+{#  <div class="space-y-6">#}
+{#    <div class="p-6 bg-white dark:bg-inkwell rounded-2xl shadow-soft">#}
+{#      <h2 class="font-bold text-xl mb-4">خلاصه سفارش</h2>#}
+{#      <div class="flex justify-between py-2">#}
+{#        <span>جمع کل</span>#}
+{#        <span>{{ total }}</span>#}
+{#      </div>#}
+{#      <div class="flex justify-between py-2 border-t">#}
+{#        <span class="font-bold text-lg">مبلغ نهایی</span>#}
+{#        <span class="text-brand-600 font-extrabold text-xl">{{ total }}</span>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Checkout Form -->#}
+{#    <form method="post" class="p-6 bg-white dark:bg-inkwell rounded-2xl shadow-soft space-y-4">#}
+{#      {% csrf_token %}#}
+{#      <div>#}
+{#        <label class="block mb-1 font-semibold">نام و نام خانوادگی</label>#}
+{#        <input type="text" name="name" class="border rounded-xl p-3 w-full focus:ring-2 focus:ring-brand-500" required>#}
+{#      </div>#}
+{#      <div>#}
+{#        <label class="block mb-1 font-semibold">ایمیل</label>#}
+{#        <input type="email" name="email" class="border rounded-xl p-3 w-full focus:ring-2 focus:ring-brand-500" required>#}
+{#      </div>#}
+{#      <div>#}
+{#        <label class="block mb-1 font-semibold">آدرس</label>#}
+{#        <textarea name="address" class="border rounded-xl p-3 w-full focus:ring-2 focus:ring-brand-500" required></textarea>#}
+{#      </div>#}
+{#      <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-glow transition">#}
+{#        ثبت سفارش#}
+{#      </button>#}
+{#    </form>#}
+{#  </div>#}
+{#</div>#}
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+{#  start of checkout#}
+  
+{#  #}
+{#  <h1 class="text-2xl font-bold mb-4">پرداخت</h1>#}
+{##}
+{#{% if cart %}#}
+{#  <table class="w-full border mb-6">#}
+{#    <thead>#}
+{#      <tr class="bg-gray-200">#}
+{#        <th class="p-2">Product</th>#}
+{#        <th class="p-2">Color</th>#}
+{#        <th class="p-2">Size</th>#}
+{#        <th class="p-2">Price</th>#}
+{#        <th class="p-2">Quantity</th>#}
+{#        <th class="p-2">Total</th>#}
+{#      </tr>#}
+{#    </thead>#}
+{#    <tbody>#}
+{#      {% for key, item in cart.items %}#}
+{#        <tr>#}
+{#          <td class="p-2">{{ item.title }}</td>#}
+{#          <td class="p-2">{{ item.color }}</td>#}
+{#          <td class="p-2">{{ item.size }}</td>#}
+{#          <td class="p-2">{{ item.price }}</td>#}
+{#          <td class="p-2">{{ item.quantity }}</td>#}
+{#          <td class="p-2">{{ item.price|multiply:item.quantity }}</td>#}
+{#        </tr>#}
+{#      {% endfor %}#}
+{#    </tbody>#}
+{#  </table>#}
+{##}
+{#  <p class="mb-4 font-bold">Grand Total: {{ total }}</p>#}
+{##}
+{#  <form method="post" class="space-y-4">#}
+{#    {% csrf_token %}#}
+{#    <div>#}
+{#      <label class="block mb-1 font-semibold">Name</label>#}
+{#      <input type="text" name="name" class="border p-2 w-full" required>#}
+{#    </div>#}
+{#    <div>#}
+{#      <label class="block mb-1 font-semibold">Email</label>#}
+{#      <input type="email" name="email" class="border p-2 w-full" required>#}
+{#    </div>#}
+{#    <div>#}
+{#      <label class="block mb-1 font-semibold">Address</label>#}
+{#      <textarea name="address" class="border p-2 w-full" required></textarea>#}
+{#    </div>#}
+{#    <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded">Place Order</button>#}
+{#  </form>#}
+{#{% else %}#}
+{#  <p>Your cart is empty.</p>#}
+{##}
+{#{% endif %}#}
+{##}
+  
+  {#  end of checkout#}
+  
+  
+  <!-- Footer -->
+  <footer class="mt-20">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-400 grid place-items-center shadow-glow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white"><path d="M3 12c0-2.8 2.2-5 5-5h4a5 5 0 015 5v8H8a5 5 0 01-5-5v-3z"/></svg>
+            </span>
+            <span class="text-xl font-extrabold tracking-tight">کالِکشن</span>
+          </div>
+          <p class="mt-4 opacity-80">کفش‌هایی برای حرکت؛ طراحی شده برای ماندگاری.</p>
+          <div class="flex items-center gap-3 mt-4">
+            <a class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20" href="#" aria-label="instagram">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6-1a1 1 0 110 2 1 1 0 010-2z"/></svg>
+            </a>
+            <a class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20" href="#" aria-label="x">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.5 9.5L3 21h3l6-7.6L18 21h3l-7.6-9.5L21 3h-3l-6 7.6L6 3H3z"/></svg>
+            </a>
+            <a class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20" href="#" aria-label="youtube">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23 8s-.2-1.4-.8-2c-.7-.8-1.6-.8-2-.9C17.9 4.7 12 4.7 12 4.7h0s-5.9 0-8.2.4c-.4 0-1.3.1-2 .9C1.2 6.6 1 8 1 8s-.2 1.6-.2 3.1v1.8C.8 14.4 1 16 1 16s.2 1.4.8 2c.7.8 1.6.8 2 .9 1.5.2 8.2.4 8.2.4s5.9 0 8.2-.4c.4-.1 1.3-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.1v-1.8C23.2 9.6 23 8 23 8zM9.7 14.3V8.7l6 2.8-6 2.8z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-extrabold mb-3">دسته‌بندی‌ها</h4>
+          <ul class="space-y-2 opacity-80">
+            <li><a class="hover:opacity-100" href="#">اسنیکرز</a></li>
+            <li><a class="hover:opacity-100" href="#">بوت و نیم‌بوت</a></li>
+            <li><a class="hover:opacity-100" href="#">لوفر</a></li>
+            <li><a class="hover:opacity-100" href="#">رسمی</a></li>
+            <li><a class="hover:opacity-100" href="#">ورزشی</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold mb-3">راهنما</h4>
+          <ul class="space-y-2 opacity-80">
+            <li><a class="hover:opacity-100" href="#">راهنمای نگهداری</a></li>
+            <li><a class="hover:opacity-100" href="#">سوالات متداول</a></li>
+            <li><a class="hover:opacity-100" href="#">شرایط و قوانین</a></li>
+            <li><a class="hover:opacity-100" href="#">حریم خصوصی</a></li>
+          </ul>
+        </div>
+        <div id="contact">
+          <h4 class="font-extrabold mb-3">تماس</h4>
+        </div>
+      </div>
+      <div class="border-t border-black/10 dark:border-white/10 mt-10 pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <p class="opacity-70">© ۲۰۲۵ کالکشن. تمامی حقوق محفوظ است.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Simple carousel for New Arrivals (grid shift on small screens)
+    const newTrack = document.getElementById('newTrack');
+    let newIndex = 0;
+    document.getElementById('prevNew').addEventListener('click', () => shiftNew(-1));
+    document.getElementById('nextNew').addEventListener('click', () => shiftNew(1));
+    function shiftNew(dir){
+      const cols = window.innerWidth >= 1024 ? 4 : window.innerWidth >= 768 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+      const maxIndex = Math.max(0, newTrack.children.length - cols);
+      newIndex = Math.min(maxIndex, Math.max(0, newIndex + dir));
+      newTrack.style.transform = `translateX(${-newIndex * (newTrack.children[0].getBoundingClientRect().width + 20)}px)`;
+    }
+    window.addEventListener('resize', () => shiftNew(0));
+
+    // Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active','bg-black/5','dark:bg-white/10'));
+      tabButtons.forEach(b => b.classList.add('hover:bg-black/5','dark:hover:bg-white/10'));
+      btn.classList.add('active','bg-black/5','dark:bg-white/10');
+      tabPanels.forEach(p => p.classList.add('hidden'));
+      const target = document.querySelector(btn.dataset.target);
+      target.classList.remove('hidden');
+    }));
+
+    // Testimonials slider
+    const tTrack = document.getElementById('tTrack');
+    let tIndex = 0;
+    function shiftT(dir){
+      const card = tTrack.children[0];
+      const w = card.getBoundingClientRect().width + 20; // gap
+      const max = tTrack.children.length - 1;
+      tIndex = Math.min(max, Math.max(0, tIndex + dir));
+      tTrack.style.transform = `translateX(${-tIndex * w}px)`;
+    }
+    document.getElementById('prevT').addEventListener('click', () => shiftT(-1));
+    document.getElementById('nextT').addEventListener('click', () => shiftT(1));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const expanded = !panel.classList.contains('hidden');
+        document.querySelectorAll('.faq-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.faq-btn span:last-child').forEach(s => s.textContent = '＋');
+        if (!expanded) {
+          panel.classList.remove('hidden');
+          btn.querySelector('span:last-child').textContent = '－';
+        }
+      })
+    });
+
+      function toPersianNumber(num) {
+    const persianDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    return num.toString().replace(/\d/g, d => persianDigits[d]);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".persian-number").forEach(el => {
+      el.textContent = toPersianNumber(el.textContent);
+    });
+  });
+
+    
+  </script>
+</body>
+</html>
+
+
+

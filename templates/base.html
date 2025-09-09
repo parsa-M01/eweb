@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>T-Shirt Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    
+    {% block head %} {% endblock %}
+  <meta name="description" content="صفحه اول شیک فروشگاه کفش با TailwindCSS و جاوااسکریپت. بدون هیچ فرم. تمرکز بر تجربه‌ای لوکس و چشم‌نواز." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          container: { center: true, padding: '1rem' },
+          colors: {
+            brand: {
+              50: '#f5f7ff',
+              100: '#e9edff',
+              200: '#cdd6ff',
+              300: '#aab8ff',
+              400: '#7b8cff',
+              500: '#4c60ff',
+              600: '#2f43e5',
+              700: '#2335b3',
+              800: '#1b2988',
+              900: '#131d5e',
+            },
+            inkwell: '#0f1220',
+            ivory: '#faf7f2'
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(15,18,32,0.08)',
+            glow: '0 10px 40px rgba(76,96,255,0.25)'
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial']
+          },
+          animation: {
+            float: 'float 8s ease-in-out infinite',
+            marquee: 'marquee 30s linear infinite',
+            fadeUp: 'fadeUp .8s ease both'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' }
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            fadeUp: {
+              '0%': { opacity: 0, transform: 'translateY(20px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            }
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .mask-gradient { mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent); }
+    .glass { backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.2)); }
+    .glass-dark { backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(20,20,30,.7), rgba(20,20,30,.2)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-ivory text-inkwell dark:bg-inkwell dark:text-white font-sans">
+
+{#  TOP BAR #}
+  <div class="relative z-40">
+    <div class="w-full bg-gradient-to-l from-brand-500 to-brand-700 text-white text-sm">
+      <div class="container flex items-center justify-between py-2">
+        <p class="opacity-90">ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان</p>
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">حالت تیره/روشن</button>
+          <a href="#contact" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">پشتیبانی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{# NavBart #}
+  <header class="sticky top-0 z-30">
+    <div class="container">
+      <nav class="glass dark:glass-dark shadow-soft rounded-2xl mt-4 px-4 md:px-6 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <a href="#" class="flex items-center gap-2 group">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-400 grid place-items-center shadow-glow">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white">
+                  <path d="M3 12c0-2.8 2.2-5 5-5h4a5 5 0 015 5v8H8a5 5 0 01-5-5v-3z"/>
+                </svg>
+              </span>
+              <span class="text-xl font-extrabold tracking-tight">کالِکشن</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-2 ml-2">
+              <div class="group relative">
+                <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">مردانه</button>
+                <div class="absolute right-0 mt-2 hidden group-hover:block">
+                  <div class="glass dark:glass-dark rounded-2xl p-6 shadow-soft w-[600px] grid grid-cols-3 gap-6">
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="sneakers"/>
+                      <p class="mt-2 font-semibold">اسنیکرز</p>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1200&auto=format&fit=crop" alt="boots"/>
+                      <p class="mt-2 font-semibold">بوت</p>
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition">
+                      <img class="rounded-xl object-cover w-full h-28" src="https://images.unsplash.com/photo-1596461404969-9ae70d7e05f3?q=80&w=1200&auto=format&fit=crop" alt="loafers"/>
+                      <p class="mt-2 font-semibold">لوفر</p>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">زنانه</button>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">کودک</button>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">جدیدترین‌ها</button>
+              <button class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">پرفروش‌ها</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="#favorites" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="علاقه‌مندی‌ها">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M12.1 21.35l-1.1-1.02C5.14 15.24 2 12.36 2 8.99 2 6.42 4.42 4 7 4c1.74 0 3.41.81 4.5 2.09C12.59 4.81 14.26 4 16 4c2.58 0 5 2.42 5 4.99 0 3.37-3.14 6.25-8.9 11.34l-1 .92z"/>
+              </svg>
+            </a>
+            <button id="openCart" class="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="سبد خرید">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.44C7.89 16.37 8 16.68 8 17a2 2 0 002 2h9v-2h-9l1.1-2h6.45c.75 0 1.41-.42 1.75-1.09L21 8H6.21l-.94-2z"/>
+              </svg>
+            </button>
+            <button id="menuToggle" class="lg:hidden p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="باز کردن منو">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="hidden lg:hidden pt-3">
+          <div class="grid gap-2">
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5" href="#">مردانه</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">زنانه</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">کودک</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">جدیدترین‌ها</a>
+            <a class="px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg:white/5" href="#">پرفروش‌ها</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+
+
+  <nav class="mb-6 flex gap-4">
+    <a href="{% url 'product_list' %}" class="font-bold">Home</a>
+    <a href="{% url 'cart_detail' %}">Cart</a>
+  </nav>
+  {% block content %}{% endblock %}
+</body>
+</html>
